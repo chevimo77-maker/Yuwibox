@@ -9,6 +9,7 @@ export function portrait(g, who, name, state, t) {
   const oval = (x, y, a, b, c, r = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); };
   const line = (w, c, f) => { g.lineWidth = w; g.strokeStyle = c; g.lineCap = g.lineJoin = 'round'; g.beginPath(); f(); g.stroke(); };
   g.fillStyle = p.bg; g.fillRect(0, 0, W, H);
+  if (p.arte) g.drawImage(p.arte, 0, 0); else {
   const S = {
     abuelo: {skin: '#f3b98f', dark: '#e29f73', top: '#3f8a57', hair: '#c9ced6'},
     abuela: {skin: '#e9ad86', dark: '#d8946a', top: '#7b4fa3', hair: '#e7e9ee'},
@@ -41,6 +42,7 @@ export function portrait(g, who, name, state, t) {
   const open = state === 'reply' ? 20 + 12 * Math.abs(Math.sin(t * 11)) : 24;
   g.fillStyle = '#8c2f33'; g.beginPath(); g.moveTo(x - 48, 412); g.quadraticCurveTo(x, 412 + open * 2.2, x + 48, 412); g.closePath(); g.fill();
   if (who === 'abuelo') { g.fillStyle = '#dfe3ea'; g.beginPath(); g.moveTo(x, 384); g.bezierCurveTo(x - 40, 372, x - 92, 390, x - 98, 424); g.bezierCurveTo(x - 60, 420, x - 28, 420, x, 408); g.bezierCurveTo(x + 28, 420, x + 60, 420, x + 98, 424); g.bezierCurveTo(x + 92, 390, x + 40, 372, x, 384); g.fill(); }
+  }
   // nombre y onda de voz
   g.font = '600 64px Poppins, sans-serif'; g.textBaseline = 'middle';
   if (state === 'rec') {

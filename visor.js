@@ -1,7 +1,6 @@
 // Visor 3D del modelo completo: Modelo, Probar, Armar y Pruebas.
 // modelo.json: mallas, caras y aristas en mm, Z hacia arriba. armar.json: pasos. pruebas.json: resultados de la simulación.
 import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PEOPLE, portrait} from './retratos.js';
 import {EN} from './textos.js';
 const ingles = () => document.documentElement.lang === 'en', T = s => ingles() ? EN[s] ?? s : s;
@@ -12,12 +11,20 @@ const VISTAS = {Frente: [0, 0], Derecha: [90, 0], Atrás: [180, 0], Izquierda: [
 const LEJOS = {knob: [78], cushion: [100], window: [62], screen_frame: [50], lcd: [36], light_ring: [56], led_ring: [44], encoder_shaft: [62], bracket: [32], encoder: [24], flange: [66], lid: [-62], atom: [-30], foam: [0, 40], bands: [-80], inserts: [-18, 30], retainers: [-28, 30], lid_screws: [-38, 30], lcd_screws: [30, 26], bracket_screws: [30, 26], flange_screws: [60, 14]};
 const PALETA = ['#a3b5d6', '#c3cf8a', '#d8a0b4', '#ae9ae0', '#8f9aa8', '#7fc4b5', '#e0c27a', '#d19a6c', '#8bb8e0', '#a0d070', '#74b38a', '#e08a7a', '#b8b0a0', '#c79ad6', '#d6d08a', '#94a7e0', '#d9b25a', '#b5bcc4', '#e3dccb', '#9fb0b8'];
 const MATERIAL = {body: 'PETG', lid: 'PETG', bracket: 'PETG', screen_frame: 'PETG', knob: 'PETG', flange: 'PETG', light_ring: 'PETG', bands: 'TPU', cushion: 'Silicona', foam: 'Espuma', inserts: 'Latón', window: 'Policarbonato'};
-const REAL = {inserts: {metalness: 1, roughness: .32}, lid_screws: {metalness: 1, roughness: .3}, lcd_screws: {metalness: 1, roughness: .3}, bracket_screws: {metalness: 1, roughness: .3}, flange_screws: {metalness: 1, roughness: .3}, encoder: {metalness: .8, roughness: .4}, encoder_shaft: {metalness: 1, roughness: .3}, window: {roughness: .06, opacity: .13, transparent: true, depthWrite: false}, light_ring: {roughness: .45, opacity: .82, transparent: true}, bands: {roughness: .95}, foam: {roughness: 1}, knob: {roughness: .36}, body: {roughness: .42}};
+const REAL = {inserts: {metalness: 1, roughness: .32}, lid_screws: {metalness: 1, roughness: .3}, lcd_screws: {metalness: 1, roughness: .3}, bracket_screws: {metalness: 1, roughness: .3}, flange_screws: {metalness: 1, roughness: .3}, encoder: {metalness: .8, roughness: .4}, encoder_shaft: {metalness: 1, roughness: .3}, window: {roughness: .06, opacity: .13, transparent: true, depthWrite: false}, light_ring: {roughness: .3, opacity: .68, transparent: true, depthWrite: false}, bands: {roughness: .95}, foam: {roughness: 1}, knob: {roughness: .27}, body: {roughness: .3}};
 const GIRA = ['knob', 'flange', 'cushion', 'encoder_shaft', 'flange_screws'];
 const bytes = (s, A) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); };
 const mm = q => Float32Array.from(q, x => x / 500), V3 = (...a) => new THREE.Vector3(...a), rad = THREE.MathUtils.degToRad, tope = (v, a, b) => Math.min(b, Math.max(a, v));
 const leer = f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
 const guarda = {get: () => { try { return JSON.parse(localStorage.getItem('yuwi-vistas')) ?? []; } catch { return []; } }, set: v => { try { localStorage.setItem('yuwi-vistas', JSON.stringify(v)); } catch {} }};
+
+/* luz de estudio: horizonte claro alrededor, techo suave, piso oscuro al frente */
+export const LUZ = {base: .3, banda: .9, alto: 2, ancho: 30, techo: 1, piso: .14, env: .7, sol: 2.9, cielo: 0, exp: 1};
+function estudio(R) {
+  const W = 256, H = 128, d = new Float32Array(W * H * 4), S = (x, a, b) => { const t = tope((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const el = (j + .5) / H * 180 - 90, a = ((i + .5) / W - .5) * Math.PI * 2, y = Math.sin(a), atras = (1 + y) / 2, g = Math.exp(-(((el - LUZ.alto) / LUZ.ancho) ** 2)); const v = (el < 0 ? LUZ.piso + (LUZ.base - LUZ.piso) * S(el, -70, 0) : LUZ.base + (LUZ.techo - LUZ.base) * S(el, 20, 90)) + LUZ.banda * g * (.12 + .88 * atras ** 2), k = (j * W + i) * 4; d[k] = v * .99; d[k + 1] = v; d[k + 2] = v * 1.03; d[k + 3] = 1; }
+  const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; const p = new THREE.PMREMGenerator(R), q = p.fromEquirectangular(t).texture; t.dispose(); return q;
+}
 
 export async function visor(box) {
   const M = await leer('modelo.json');
@@ -27,16 +34,18 @@ export async function visor(box) {
   <div class="v-pan" hidden></div><div class="v-info" hidden></div>
   <div class="v-bar v-bot"></div><p class="v-note"></p></div>`;
   const $ = s => box.querySelector(s), esce = $('.v-esc'), cv = $('canvas'), pan = $('.v-pan'), lab = $('.v-lab'), inf = $('.v-info'), bot = $('.v-bot'), rect = $('.v-rect'), cubo = $('.v-cubo');
-  const R = new THREE.WebGLRenderer({canvas: cv, antialias: true}); R.setClearColor('#0b0b0b'); R.localClippingEnabled = true;
+  const R = new THREE.WebGLRenderer({canvas: cv, antialias: true}); R.setClearColor('#0b0b0b'); R.localClippingEnabled = true; R.shadowMap.enabled = true; R.shadowMap.type = THREE.VSMShadowMap;
   const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -3000, 3000);
   const cielo = new THREE.HemisphereLight('#ffffff', '#a9b4c0', 2), sol = new THREE.DirectionalLight('#fff', 1.75), rel = new THREE.DirectionalLight('#fff', .5); sc.add(cielo, sol, sol.target, rel, rel.target);
+  sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 16; sol.shadow.blurSamples = 24; sol.shadow.bias = -.0008; sol.shadow.normalBias = .4; Object.assign(sol.shadow.camera, {left: -85, right: 85, top: 85, bottom: -85, near: 20, far: 420});
+  const uAO = {value: 1}, uDir = {value: new THREE.Vector3()};
   let ambiente = null;
 
   /* piso: rejilla de tamaño variable y ejes */
-  const pisoM = new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: {t: {value: 10}, g: {value: 1}}, vertexShader: 'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `varying vec2 q;uniform float t,g;float r(float s,float w){vec2 d=fwidth(q)/s,a=abs(fract(q/s-.5)-.5)/d;return (1.-min(min(a.x,a.y)/w,1.))*smoothstep(.6,.15,max(d.x,d.y));}
-    void main(){float f=smoothstep(235.,45.,length(q)),a=0.;if(g>.5)a=max(r(t*.5,1.)*.07,r(t*5.,1.)*.17);vec2 d=fwidth(q);float x=1.-min(min(abs(q.x)/d.x,abs(q.y)/d.y)/1.1,1.);vec2 k=abs(fract(q/20.-.5)-.5)*20.;if((abs(q.y)<1.4&&k.x<d.x*.6)||(abs(q.x)<1.4&&k.y<d.y*.6))x=max(x,.6);
-    gl_FragColor=vec4(mix(vec3(1.),vec3(.60,.145,.05),step(.05,x)),max(a,x*.95)*f);\n#include <colorspace_fragment>\n}`});
+  const pisoM = new THREE.ShaderMaterial({transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: {t: {value: 10}, g: {value: 1}, k: {value: 1}}, vertexShader: 'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `varying vec2 q;uniform float t,g,k;float r(float s,float w){vec2 d=fwidth(q)/s,a=abs(fract(q/s-.5)-.5)/d;return (1.-min(min(a.x,a.y)/w,1.))*smoothstep(.6,.15,max(d.x,d.y));}
+    void main(){float f=smoothstep(235.,45.,length(q)),a=0.;a=g*max(r(t*.5,1.)*.07,r(t*5.,1.)*.17);vec2 d=fwidth(q);float x=1.-min(min(abs(q.x)/d.x,abs(q.y)/d.y)/1.1,1.);vec2 w=abs(fract(q/20.-.5)-.5)*20.;if((abs(q.y)<1.4&&w.x<d.x*.6)||(abs(q.x)<1.4&&w.y<d.y*.6))x=max(x,.6);
+    gl_FragColor=vec4(mix(vec3(1.),vec3(.60,.145,.05),step(.05,x)),max(a,x*.95*k)*f);\n#include <colorspace_fragment>\n}`});
   const piso = new THREE.Mesh(new THREE.PlaneGeometry(480, 480), pisoM); sc.add(piso);
 
   /* materiales */
@@ -48,7 +57,16 @@ export async function visor(box) {
   const canto = new THREE.LineBasicMaterial({color: '#0c1420', transparent: true, opacity: .62, clippingPlanes: clip, toneMapped: false});
   const MAT = {estandar: {}, colores: {}, real: {}}, comun = {estandar: new THREE.MeshLambertMaterial({vertexColors: true, ...po}), claro: new THREE.MeshLambertMaterial({vertexColors: true, ...po, ...claro(.3)}), tapa: tapaM({vertexColors: true}), sel: new THREE.MeshLambertMaterial({color: '#4f97e6', ...po})};
   const tipos = [...new Set(M.inst.map(i => i[2]))], color = Object.fromEntries(tipos.map((k, i) => [k, PALETA[i % PALETA.length]]));
-  const mat = (modo, k, cl) => { const n = k + (cl ? '*' : ''); if (modo === 'estandar') return cl ? comun.claro : comun.estandar; return MAT[modo][n] ??= modo === 'colores' ? new THREE.MeshLambertMaterial({color: color[k], ...po, ...(cl ? claro(.32) : {})}) : new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: .5, metalness: 0, clearcoat: .12, clearcoatRoughness: .4, ...REAL[k], ...po, ...(cl ? claro(.28) : {})}); };
+  const realista = (k, cl) => {
+    if (k === 'window' && !cl) return new THREE.ShaderMaterial({transparent: true, depthWrite: false, clipping: true, clippingPlanes: clip, uniforms: {uDir}, vertexShader: `varying vec3 vN;\n#include <clipping_planes_pars_vertex>\nvoid main(){vN=normalize(mat3(modelMatrix)*normal);vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
+      fragmentShader: `uniform vec3 uDir;varying vec3 vN;\n#include <clipping_planes_pars_fragment>\nvoid main(){\n#include <clipping_planes_fragment>\nvec3 r=reflect(-uDir,normalize(vN));float e=degrees(asin(clamp(r.z,-1.,1.)));gl_FragColor=vec4(.93,.96,.98,.03+.27*exp(-pow((e-22.)/20.,2.)));\n#include <colorspace_fragment>\n}`});
+    const m = new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: .4, metalness: 0, ...REAL[k], ...po, ...(cl ? claro(.28) : {})});
+    if (!cl && !(REAL[k]?.metalness > .5)) { const ao = k === 'body', brillo = {light_ring: .5, foam: 0, bands: .3, lcd: 0, led_ring: .4}[k] ?? 1; m.customProgramCacheKey = () => 'real' + ao + brillo; m.onBeforeCompile = s => { s.uniforms.uAO = uAO; s.uniforms.uDir = uDir;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP,vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vW=mat3(modelMatrix)*normal;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vP,vW;uniform float uAO;uniform vec3 uDir;').replace('#include <opaque_fragment>', `vec3 nW=normalize(vW);float nv=clamp(dot(nW,uDir),0.,1.),e=degrees(asin(clamp(reflect(-uDir,nW).z,-1.,1.)));float br=min(.04+.96*pow(1.-nv,5.),.24)*1.9*smoothstep(-65.,-25.,e)*mix(mix(.45,1.,smoothstep(.35,.95,1.-nv)),1.,smoothstep(-15.,5.,e))*(1.-smoothstep(28.,62.,e))*${brillo.toFixed(2)};
+        ${ao ? 'float h=smoothstep(-6.,30.,vP.z),q=length(vP.xy-vec2(-5.,-24.5));outgoingLight*=mix(vec3(1.),mix(vec3(.62,.72,.80),vec3(1.),h)*(vP.z>34.?mix(.70,1.,smoothstep(19.,33.,q)):1.),uAO);br*=mix(1.,mix(.35,1.,smoothstep(0.,20.,vP.z)),uAO);' : ''}outgoingLight+=vec3(1.,.985,.97)*br;\n#include <opaque_fragment>`); }; }
+    return m; };
+  const mat = (modo, k, cl) => { const n = k + (cl ? '*' : ''); if (modo === 'estandar') return cl ? comun.claro : comun.estandar; return MAT[modo][n] ??= modo === 'colores' ? new THREE.MeshLambertMaterial({color: color[k], ...po, ...(cl ? claro(.32) : {})}) : realista(k, cl); };
   const tapaC = {};
 
   /* piezas */
@@ -88,20 +106,21 @@ export async function visor(box) {
     const h = Math.max((146 + s * 150) * alto / hh, (150 + s * 45) * alto / w) / st.z / zoo; mmpx = h / alto; cam.top = h / 2; cam.bottom = -h / 2; cam.right = h / 2 * ancho / alto; cam.left = -cam.right;
     const dx = st.px + lado / 2 * mmpx, dy = st.py - bajo / 2 * mmpx; cam.left += dx; cam.right += dx; cam.top += dy; cam.bottom += dy; cam.updateProjectionMatrix();
     sol.target.position.copy(cen); sol.position.copy(cen).addScaledVector(dir, 100).addScaledVector(der, -75).addScaledVector(sub, 70); rel.target.position.copy(cen); rel.position.copy(cen).addScaledVector(dir, 60).addScaledVector(der, 90);
-    piso.rotation.set(y ? -Math.PI / 2 : 0, 0, 0); piso.position.set(0, y ? -50.7 : 0, y ? 26 : -.7); pisoM.uniforms.g.value = st.piso < 0 ? 0 : 1; pisoM.uniforms.t.value = st.piso > 0 ? st.piso * 2 : 10; piso.visible = st.piso >= 0 && tab !== 'armar';
+    uDir.value.copy(dir); if (esReal) sol.position.copy(cen).add(V3(42, -72, 185));
+    piso.rotation.set(y ? -Math.PI / 2 : 0, 0, 0); piso.position.set(0, y ? -50.7 : 0, y ? 26 : -.7); pisoM.uniforms.t.value = st.piso > 0 ? st.piso * 2 : 10; piso.visible = st.piso >= 0 && tab !== 'armar';
   }
-  let foco = 0, amplio = 1;
+  let foco = 0, amplio = 1, esReal = false;
 
   /* aspecto de las piezas según la pestaña y Pantalla */
   function vestir() {
     const real = tab === 'probar' || tab === 'armar' || st.col === 'real' && tab === 'modelo', col = real ? 'real' : tab === 'modelo' ? st.col : 'estandar', cl = tab === 'modelo' && st.est === 'claro', cort = tab === 'modelo' && !!st.eje, s = tab === 'modelo' ? st.sep / 100 : 0;
-    if (real && !ambiente) { ambiente = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; sc.environment = ambiente; }
-    R.toneMapping = real ? THREE.NeutralToneMapping : THREE.NoToneMapping; sc.environmentIntensity = .5; cielo.intensity = real ? .35 : 2; sol.intensity = real ? 1.45 : 1.75; rel.intensity = real ? .3 : .5;
+    if (real && !ambiente) { ambiente = estudio(R); sc.environment = ambiente; sc.environmentRotation.set(-Math.PI / 2, 0, 0); }
+    R.toneMapping = real ? THREE.NeutralToneMapping : THREE.NoToneMapping; R.toneMappingExposure = LUZ.exp; sc.environmentIntensity = LUZ.env; cielo.intensity = real ? LUZ.cielo : 2; sol.intensity = real ? LUZ.sol : 1.75; rel.intensity = real ? 0 : .5; esReal = real; sol.castShadow = real; uAO.value = real && s < .02 && tab !== 'armar' ? 1 : 0; pisoM.uniforms.k.value = real ? .5 : 1; pisoM.uniforms.g.value = real ? .4 : 1; for (const o of O) { const m = o.userData.cara; m.castShadow = m.receiveShadow = real && o.userData.id !== 'window'; }
     if (cort) { const n = V3(); n[st.eje] = st.inv ? 1 : -1; corte.normal.copy(n); corte.constant = st.inv ? -st.pos : st.pos; } else { corte.normal.set(-1, 0, 0); corte.constant = 1e6; }
-    canto.opacity = cl ? .22 : real ? .3 : .62;
+    canto.opacity = cl ? .22 : real ? .2 : .62;
     for (const o of O) { const u = o.userData; u.cara.material = sel === o && tab === 'modelo' ? comun.sel : mat(col, u.id, cl); u.dentro.visible = cort; u.dentro.material = col === 'colores' ? tapaC[u.id] ??= tapaM({color: color[u.id]}) : comun.tapa; u.linea.visible = tab === 'modelo' ? st.bor : tab === 'pruebas'; o.position.copy(u.d).multiplyScalar(s).add(u.x); o.rotation.set(0, 0, 0); o.visible = tab === 'modelo' ? !oculto.has(u.n) : tab === 'probar'; u.cara.renderOrder = u.id === 'window' && real ? 2 : u.id === 'light_ring' && real ? 1 : 0; }
     marco.visible = cort; if (cort) { const [a, b] = ['x', 'y', 'z'].filter(k => k !== st.eje), q = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, j]) => { const v = V3(); v[st.eje] = st.pos; v[a] = LIM[a][i] + (i ? 8 : -8); v[b] = LIM[b][j] + (j ? 8 : -8); return v; }); marco.geometry.setFromPoints(q); }
-    lcd.visible = tab === 'probar' || tab === 'armar' || tab === 'modelo' && !cl && col !== 'colores' && sel?.userData.id !== 'lcd'; if (tab !== 'probar') retrato(0, 'idle', 0); aroLuz.intensity = 0;
+    lcd.visible = tab === 'probar'; aroLuz.intensity = 0;
   }
   const marco = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: '#3b8eea', toneMapped: false})); marco.frustumCulled = false; sc.add(marco);
   const pintar = () => { cola = 0; if (!abiertoGL) return; vestir(); EXTRA[tab]?.(); camara(); todo.updateMatrixWorld(true); cotas(); dibCubo(); $('[data-reset]').hidden = !cambiado(); R.render(sc, cam); };
@@ -195,6 +214,8 @@ export async function visor(box) {
   const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const prueba = {who: 0, turn: 0, to: 0, rec: false, est: 'idle', luz: 0, t: 0, hora: 0, msg: ''}, tela = document.createElement('canvas'); tela.width = 980; tela.height = 736; const g2 = tela.getContext('2d'), tex = new THREE.CanvasTexture(tela); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const lcd = new THREE.Mesh(new THREE.PlaneGeometry(49.6, 37.3), new THREE.MeshBasicMaterial({map: tex, toneMapped: false, clippingPlanes: clip})); lcd.position.set(0, 19.9, 31.25); de('lcd')[0].add(lcd);
+  { const u = de('lcd')[0].userData, g = u.cara.geometry, p = g.attributes.position, c = g.attributes.color, ix = g.index.array, z = new THREE.Color(), L = []; let s = 0; for (const f of u.f) { if (f[2] === 'p' && f[5] > .9 && p.getZ(ix[s * 3]) > 30.905) L.push([p.getZ(ix[s * 3]), s, f[0]]); s = f[0]; }
+    const a = document.createElement('canvas'); a.width = 980; a.height = 736; const q = a.getContext('2d'), X = x => (x + 24.8) / 49.6 * 980, Y = y => (38.55 - y) / 37.3 * 736; q.fillStyle = '#f9ecd0'; q.fillRect(0, 0, 980, 736); q.lineWidth = 1; for (const [, s0, e0] of L.sort((m, n) => m[0] - n[0])) { z.setRGB(c.getX(ix[s0 * 3]), c.getY(ix[s0 * 3]), c.getZ(ix[s0 * 3])); q.fillStyle = q.strokeStyle = '#' + z.getHexString(); q.beginPath(); for (let i = s0 * 3; i < e0 * 3; i += 3) { q.moveTo(X(p.getX(ix[i])), Y(p.getY(ix[i]))); q.lineTo(X(p.getX(ix[i + 1])), Y(p.getY(ix[i + 1]))); q.lineTo(X(p.getX(ix[i + 2])), Y(p.getY(ix[i + 2]))); q.closePath(); } q.fill(); q.stroke(); } PEOPLE[0].arte = a; }
   const retrato = (w, e, t) => { const k = w + e + ingles(); if (e === 'idle' && k === retrato.k) return; retrato.k = k; portrait(g2, PEOPLE[w].id, PEOPLE[w][ingles() ? 'en' : 'es'], e, t); tex.needsUpdate = true; }; document.fonts?.load?.('600 64px Poppins').then(() => { retrato.k = ''; ver(); });
   const aroLuz = new THREE.PointLight('#19ff8c', 0, 70, 1.6); aroLuz.position.set(0, -46, 43); sc.add(aroLuz);
   const quien = () => PEOPLE[prueba.who][ingles() ? 'en' : 'es'];
