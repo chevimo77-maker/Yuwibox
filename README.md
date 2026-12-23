@@ -6,7 +6,7 @@ Prototipo de una caja de mensajes de voz para niños pequeños, con pantalla y u
 
 | Carpeta | Contenido |
 |---|---|
-| `index.html` | Tracker del prototipo. Los datos viven en claude.ai, así que aquí abre sin ellos |
+| `index.html` | Tracker del prototipo, copia de solo lectura |
 | `modelo-3d/fuente/` | Archivos fuente del modelo 3D, en Partdown |
 | `modelo-3d/stl/` | Piezas para imprimir, en milímetros. `bands.stl` se imprime dos veces, en TPU |
 
