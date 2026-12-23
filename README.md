@@ -37,4 +37,5 @@ https://chevimo77-maker.github.io/Yuwibox/
 
 - `index.html`, `publico.js`: plan de avance, solo para leer.
 - `datos.json`: copia fija de tareas, compras, riesgos y bitácora del 23 de diciembre de 2026. No se actualiza sola.
-- `visor.js`, `escena.js`, `piezas.json`: modelo 3D que se puede girar.
+- `visor.js`, `modelo.json`: modelo 3D completo, con todas las piezas. Se gira, separa, corta y mide.
+- `logo.svg`: logo.
