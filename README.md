@@ -30,3 +30,11 @@ Son estimaciones por simulación. Nadie ha impreso ni montado la caja.
 - Con cable, no es adecuada para menores de 3 años: un cable puede estrangular.
 - El volumen solo lo limitará el programa, que todavía no existe.
 - Falta la prueba de caída real, desde 85 cm.
+
+## Página pública
+
+https://chevimo77-maker.github.io/Yuwibox/
+
+- `index.html`, `publico.js`: plan de avance, solo para leer.
+- `datos.json`: copia fija de tareas, compras, riesgos y bitácora del 23 de diciembre de 2026. No se actualiza sola.
+- `visor.js`, `escena.js`, `piezas.json`: modelo 3D que se puede girar.

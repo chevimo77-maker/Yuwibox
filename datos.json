@@ -1,0 +1,699 @@
+{
+ "tasks": {
+  "t01": {
+   "doneAt": "2026-12-22",
+   "due": "",
+   "n": 1,
+   "note": "Basada en la imagen de referencia.",
+   "phase": 0,
+   "status": "Hecha",
+   "title": "Caja de 80 x 100 x 36 mm con pantalla y dial"
+  },
+  "t02": {
+   "doneAt": "2026-12-23",
+   "due": "",
+   "n": 2,
+   "note": "Soporte interior simétrico.",
+   "phase": 0,
+   "status": "Hecha",
+   "title": "Dial centrado debajo de la pantalla"
+  },
+  "t03": {
+   "doneAt": "2026-12-23",
+   "due": "",
+   "n": 3,
+   "note": "Pestaña Medidas del modelo 3D.",
+   "phase": 0,
+   "status": "Hecha",
+   "title": "Vista de medidas por pieza"
+  },
+  "t04": {
+   "doneAt": "2026-12-23",
+   "due": "",
+   "n": 4,
+   "note": "Apretar con la palma sirve por tamaño. Girar es justo a los 2 años.",
+   "phase": 0,
+   "status": "Hecha",
+   "title": "Comparar manos de 2, 4 y 6 años con el dial"
+  },
+  "t05": {
+   "due": "",
+   "n": 5,
+   "note": "Aguanta 0,97 veces la fuerza estimada. Meta: 1,5.",
+   "phase": 0,
+   "status": "Pendiente",
+   "title": "Reforzar la caja para caídas de 85 cm"
+  },
+  "t06": {
+   "due": "",
+   "n": 6,
+   "note": "Aún muestran la caja vertical anterior.",
+   "phase": 0,
+   "status": "Pendiente",
+   "title": "Actualizar Try it y Build it"
+  },
+  "t07": {
+   "due": "",
+   "n": 7,
+   "note": "Solo estas tres piezas, para probarlas en mesa sin caja.",
+   "phase": 1,
+   "pri": "Primero",
+   "status": "Pendiente",
+   "title": "Comprar Atom, pantalla y dial con pulsador"
+  },
+  "t08": {
+   "due": "",
+   "n": 8,
+   "note": "Si no los tiene, hay que cambiar de placa.",
+   "phase": 1,
+   "status": "Pendiente",
+   "title": "Confirmar 8 pines libres del Atom"
+  },
+  "t09": {
+   "due": "",
+   "n": 9,
+   "note": "El modelo usa medidas supuestas.",
+   "phase": 1,
+   "status": "Pendiente",
+   "title": "Medir pantalla, USB y dial comprados"
+  },
+  "t10": {
+   "due": "",
+   "n": 10,
+   "note": "Uno típico pide de 4 a 8,5 N. Puede cansar a los 2 años.",
+   "phase": 1,
+   "status": "Pendiente",
+   "title": "Probar pulsador: mantenerlo 10 segundos"
+  },
+  "t11": {
+   "due": "",
+   "n": 11,
+   "note": "",
+   "phase": 1,
+   "status": "Pendiente",
+   "title": "Ajustar la caja a las medidas reales"
+  },
+  "t12": {
+   "due": "",
+   "n": 12,
+   "note": "La pantalla muestra foto y nombre.",
+   "phase": 2,
+   "status": "Pendiente",
+   "title": "Elegir entre 3 personas con el dial"
+  },
+  "t13": {
+   "due": "",
+   "n": 13,
+   "note": "Aro verde y sonido corto al empezar. Menos de 1 segundo no se envía.",
+   "phase": 2,
+   "status": "Pendiente",
+   "title": "Grabar al mantener presionado"
+  },
+  "t14": {
+   "due": "",
+   "n": 14,
+   "note": "",
+   "phase": 2,
+   "status": "Pendiente",
+   "title": "Enviar el audio por Telegram"
+  },
+  "t15": {
+   "due": "",
+   "n": 15,
+   "note": "",
+   "phase": 2,
+   "status": "Pendiente",
+   "title": "Recibir y reproducir respuestas"
+  },
+  "t16": {
+   "due": "",
+   "n": 16,
+   "note": "Que ninguna app ni mensaje pueda subirlo.",
+   "phase": 2,
+   "status": "Pendiente",
+   "title": "Fijar un tope de volumen"
+  },
+  "t17": {
+   "due": "",
+   "n": 17,
+   "note": "Unos 134 g de PETG y 6 g de TPU, más soportes.",
+   "phase": 3,
+   "status": "Pendiente",
+   "title": "Imprimir las piezas"
+  },
+  "t18": {
+   "due": "",
+   "n": 18,
+   "note": "El modelo no dio un resultado claro.",
+   "phase": 3,
+   "status": "Pendiente",
+   "title": "Revisar el roce entre aro de luz y dial"
+  },
+  "t19": {
+   "due": "",
+   "n": 19,
+   "note": "",
+   "phase": 3,
+   "status": "Pendiente",
+   "title": "Montar la primera unidad"
+  },
+  "t20": {
+   "due": "",
+   "n": 20,
+   "note": "Antes de cerrar la caja.",
+   "phase": 3,
+   "status": "Pendiente",
+   "title": "Una hora encendida en mesa, revisando calor"
+  },
+  "t21": {
+   "due": "",
+   "n": 21,
+   "note": "Incluye caídas sobre el borde del dial.",
+   "phase": 4,
+   "status": "Pendiente",
+   "title": "Romper una unidad: 5 caídas desde 85 cm"
+  },
+  "t22": {
+   "due": "",
+   "n": 22,
+   "note": "",
+   "phase": 4,
+   "status": "Pendiente",
+   "title": "Tirar del dial con 90 N después de las caídas"
+  },
+  "t23": {
+   "due": "",
+   "n": 23,
+   "note": "Metas propias: 55 dB a 50 cm y 80 dB pegado a las ranuras.",
+   "phase": 4,
+   "status": "Pendiente",
+   "title": "Medir el volumen máximo"
+  },
+  "t24": {
+   "due": "",
+   "n": 24,
+   "note": "Antes de que la use un niño.",
+   "phase": 4,
+   "status": "Pendiente",
+   "title": "Revisión de una unidad por alguien cualificado"
+  },
+  "t25": {
+   "due": "",
+   "n": 25,
+   "note": "Seguir solo si los niños lo piden solos.",
+   "phase": 5,
+   "status": "Pendiente",
+   "title": "Probar Button Box gratis en una tablet 2 semanas"
+  },
+  "t26": {
+   "due": "",
+   "n": 26,
+   "note": "Con cable no es adecuada para menores de 3 años.",
+   "phase": 5,
+   "status": "Pendiente",
+   "title": "Decidir la versión con batería encerrada"
+  },
+  "t27": {
+   "due": "",
+   "n": 27,
+   "note": "Solo con la versión de batería ya revisada.",
+   "phase": 5,
+   "status": "Pendiente",
+   "title": "Prueba con 5 familias"
+  },
+  "t29": {
+   "due": "",
+   "n": 29,
+   "note": "",
+   "phase": 5,
+   "status": "Pendiente",
+   "title": "Video y página de preventa"
+  },
+  "t30": {
+   "due": "",
+   "n": 30,
+   "note": "Condición para invertir en certificación.",
+   "phase": 5,
+   "status": "Pendiente",
+   "title": "100 pagos en 60 días"
+  }
+ },
+ "parts": {
+  "p01": {
+   "est": 15,
+   "link": "",
+   "n": 1,
+   "note": "Comprar primero. Micrófono, altavoz y wifi.",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "M5Stack Atom VoiceS3R"
+  },
+  "p02": {
+   "est": 13,
+   "link": "",
+   "n": 2,
+   "note": "Comprar primero. Placa de 70,5 x 43,3 mm.",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Pantalla Waveshare 2,4\" a color"
+  },
+  "p03": {
+   "est": 3,
+   "link": "",
+   "n": 3,
+   "note": "Comprar primero. Buscar uno suave.",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Dial con pulsador EC11"
+  },
+  "p04": {
+   "est": 5,
+   "link": "",
+   "n": 4,
+   "note": "",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "LED, fusible de 0,5 A y componentes"
+  },
+  "p05": {
+   "est": 3,
+   "link": "",
+   "n": 5,
+   "note": "",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Ventana de policarbonato de 2 mm"
+  },
+  "p06": {
+   "est": 15,
+   "link": "",
+   "n": 6,
+   "note": "",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Cola USB-C, cable, abrazaderas y cargador de 1 A"
+  },
+  "p07": {
+   "est": 4,
+   "link": "",
+   "n": 7,
+   "note": "Solo lo que gasta una caja, no rollos completos.",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Filamento PETG"
+  },
+  "p08": {
+   "est": 22,
+   "link": "",
+   "n": 8,
+   "note": "Para bandas antideslizantes.",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Rollo de TPU"
+  },
+  "p09": {
+   "est": 5,
+   "link": "",
+   "n": 9,
+   "note": "",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Tornillos e insertos"
+  },
+  "p10": {
+   "est": 10,
+   "link": "",
+   "n": 10,
+   "note": "",
+   "qty": 1,
+   "real": "",
+   "status": "Por comprar",
+   "title": "Envíos"
+  }
+ },
+ "risks": {
+  "r01": {
+   "by": [
+    "t26"
+   ],
+   "n": 1,
+   "note": "El diseño prevé cola corta, máximo 22 cm fuera, con unión pensada para soltarse. Aun así, un aparato con cable no es adecuado para menores de 3 años.",
+   "sev": "Impide uso con niños",
+   "status": "Abierto",
+   "title": "Cable USB: riesgo de estrangulamiento"
+  },
+  "r02": {
+   "by": [
+    "t05",
+    "t21",
+    "t22"
+   ],
+   "n": 2,
+   "note": "Aguanta 0,97 veces la fuerza estimada y la meta es 1,5. Si se agrieta, puede soltar piezas pequeñas. Sin probar de verdad.",
+   "sev": "Impide uso con niños",
+   "status": "Abierto",
+   "title": "Caída sobre el dial"
+  },
+  "r03": {
+   "by": [
+    "t16",
+    "t23"
+   ],
+   "n": 3,
+   "note": "Depende casi todo del programa, que aún no existe. Falta medirlo.",
+   "sev": "Impide uso con niños",
+   "status": "Abierto",
+   "title": "Volumen sin límite físico"
+  },
+  "r04": {
+   "by": [
+    "t08"
+   ],
+   "n": 4,
+   "note": "La lista encontrada es de un modelo hermano, AtomS3R.",
+   "sev": "Importante",
+   "status": "Abierto",
+   "title": "Pines libres del Atom sin confirmar"
+  },
+  "r05": {
+   "by": [
+    "t09",
+    "t11"
+   ],
+   "n": 5,
+   "note": "Pantalla, USB y dial. Medir antes de imprimir la caja final.",
+   "sev": "Importante",
+   "status": "Abierto",
+   "title": "Medidas de piezas compradas supuestas"
+  },
+  "r06": {
+   "by": [
+    "t13"
+   ],
+   "n": 6,
+   "note": "A los 2 años los dedos la cruzan entera. Idea: sonido corto al empezar a grabar.",
+   "sev": "Importante",
+   "status": "Abierto",
+   "title": "La mano tapa la pantalla al grabar"
+  },
+  "r07": {
+   "by": [
+    "t10"
+   ],
+   "n": 7,
+   "note": "No se encontraron datos de fuerza infantil. Probar con la pieza real.",
+   "sev": "Importante",
+   "status": "Abierto",
+   "title": "Fuerza para mantener el dial presionado"
+  }
+ },
+ "log": {
+  "l01": {
+   "date": "2026-12-21",
+   "n": 1,
+   "note": "Button Box: 250+ depósitos, según su creador. Modelo elegido para probar: 3 personas gratis y mensualidad con más contactos y memoria.",
+   "title": "Investigación de mercado"
+  },
+  "l02": {
+   "date": "2026-12-22",
+   "n": 2,
+   "note": "Se cambió por una caja baja, como en la imagen de referencia.",
+   "title": "Primera caja vertical descartada"
+  },
+  "l03": {
+   "date": "2026-12-22",
+   "n": 3,
+   "note": "Girar elige persona. Mantener presionado graba y el aro se ilumina verde.",
+   "title": "Botón y dial unidos en una pieza"
+  },
+  "l04": {
+   "date": "2026-12-22",
+   "n": 4,
+   "note": "Se reforzó el dial, se limitó el cable y se redujeron las ranuras de sonido. Quedan riesgos abiertos.",
+   "title": "Revisión de seguridad de la caja baja"
+  }
+ },
+ "i18n": {
+  "en": {
+   "log_l01": {
+    "note": "Button Box: 250+ deposits, according to its creator. Model chosen to test: 3 people free, and a monthly fee for more contacts and memory.",
+    "src": "Investigación de mercado\nButton Box: 250+ depósitos, según su creador. Modelo elegido para probar: 3 personas gratis y mensualidad con más contactos y memoria.",
+    "title": "Market research"
+   },
+   "log_l02": {
+    "note": "Replaced by a low box, like the reference picture.",
+    "src": "Primera caja vertical descartada\nSe cambió por una caja baja, como en la imagen de referencia.",
+    "title": "First upright box dropped"
+   },
+   "log_l03": {
+    "note": "Turning picks a person. Pressing and holding records, and the ring glows green.",
+    "src": "Botón y dial unidos en una pieza\nGirar elige persona. Mantener presionado graba y el aro se ilumina verde.",
+    "title": "Button and dial merged into one part"
+   },
+   "log_l04": {
+    "note": "The dial was strengthened, the cable limited and the sound slots reduced. Some risks remain open.",
+    "src": "Revisión de seguridad de la caja baja\nSe reforzó el dial, se limitó el cable y se redujeron las ranuras de sonido. Quedan riesgos abiertos.",
+    "title": "Safety review of the low box"
+   },
+   "parts_p01": {
+    "note": "Buy first. Microphone, speaker and wifi.",
+    "src": "M5Stack Atom VoiceS3R\nComprar primero. Micrófono, altavoz y wifi.",
+    "title": "M5Stack Atom VoiceS3R"
+   },
+   "parts_p02": {
+    "note": "Buy first. Board measures 70.5 x 43.3 mm.",
+    "src": "Pantalla Waveshare 2,4\" a color\nComprar primero. Placa de 70,5 x 43,3 mm.",
+    "title": "Waveshare 2.4\" color screen"
+   },
+   "parts_p03": {
+    "note": "Buy first. Look for a light one.",
+    "src": "Dial con pulsador EC11\nComprar primero. Buscar uno suave.",
+    "title": "EC11 push dial"
+   },
+   "parts_p04": {
+    "note": "",
+    "src": "LED, fusible de 0,5 A y componentes\n",
+    "title": "LEDs, 0.5 A fuse and components"
+   },
+   "parts_p05": {
+    "note": "",
+    "src": "Ventana de policarbonato de 2 mm\n",
+    "title": "2 mm polycarbonate window"
+   },
+   "parts_p06": {
+    "note": "",
+    "src": "Cola USB-C, cable, abrazaderas y cargador de 1 A\n",
+    "title": "USB-C tail, cable, clamps and 1 A charger"
+   },
+   "parts_p07": {
+    "note": "Only what one box uses, not full spools.",
+    "src": "Filamento PETG\nSolo lo que gasta una caja, no rollos completos.",
+    "title": "PETG filament"
+   },
+   "parts_p08": {
+    "note": "For the non-slip bands.",
+    "src": "Rollo de TPU\nPara bandas antideslizantes.",
+    "title": "TPU spool"
+   },
+   "parts_p09": {
+    "note": "",
+    "src": "Tornillos e insertos\n",
+    "title": "Screws and inserts"
+   },
+   "parts_p10": {
+    "note": "",
+    "src": "Envíos\n",
+    "title": "Shipping"
+   },
+   "risks_r01": {
+    "note": "The design plans a short tail, at most 22 cm outside, with a joint meant to pull apart. Even so, a corded device is not suitable for children under 3.",
+    "src": "Cable USB: riesgo de estrangulamiento\nEl diseño prevé cola corta, máximo 22 cm fuera, con unión pensada para soltarse. Aun así, un aparato con cable no es adecuado para menores de 3 años.",
+    "title": "USB cable: strangulation risk"
+   },
+   "risks_r02": {
+    "note": "It holds 0.97 times the estimated force and the target is 1.5. If it cracks, it may release small parts. Not physically tested.",
+    "src": "Caída sobre el dial\nAguanta 0,97 veces la fuerza estimada y la meta es 1,5. Si se agrieta, puede soltar piezas pequeñas. Sin probar de verdad.",
+    "title": "Drop onto the dial"
+   },
+   "risks_r03": {
+    "note": "It depends almost entirely on the firmware, which does not exist yet. Still to be measured.",
+    "src": "Volumen sin límite físico\nDepende casi todo del programa, que aún no existe. Falta medirlo.",
+    "title": "No physical volume limit"
+   },
+   "risks_r04": {
+    "note": "The list found is for a sister model, AtomS3R.",
+    "src": "Pines libres del Atom sin confirmar\nLa lista encontrada es de un modelo hermano, AtomS3R.",
+    "title": "Free pins on the Atom not confirmed"
+   },
+   "risks_r05": {
+    "note": "Screen, USB and dial. Measure before printing the final box.",
+    "src": "Medidas de piezas compradas supuestas\nPantalla, USB y dial. Medir antes de imprimir la caja final.",
+    "title": "Purchased part sizes are assumed"
+   },
+   "risks_r06": {
+    "note": "At age 2 the fingers cross it completely. Idea: a short sound when recording starts.",
+    "src": "La mano tapa la pantalla al grabar\nA los 2 años los dedos la cruzan entera. Idea: sonido corto al empezar a grabar.",
+    "title": "The hand covers the screen while recording"
+   },
+   "risks_r07": {
+    "note": "No data on children's strength was found. Test with the real part.",
+    "src": "Fuerza para mantener el dial presionado\nNo se encontraron datos de fuerza infantil. Probar con la pieza real.",
+    "title": "Force needed to hold the dial down"
+   },
+   "tasks_t01": {
+    "note": "Based on the reference picture.",
+    "src": "Caja de 80 x 100 x 36 mm con pantalla y dial\nBasada en la imagen de referencia.",
+    "title": "80 x 100 x 36 mm box with screen and dial"
+   },
+   "tasks_t02": {
+    "note": "Symmetrical inner bracket.",
+    "src": "Dial centrado debajo de la pantalla\nSoporte interior simétrico.",
+    "title": "Dial centered below the screen"
+   },
+   "tasks_t03": {
+    "note": "Medidas tab in the 3D model.",
+    "src": "Vista de medidas por pieza\nPestaña Medidas del modelo 3D.",
+    "title": "Measurements view for each part"
+   },
+   "tasks_t04": {
+    "note": "Pressing with the palm works for size. Turning is tight at age 2.",
+    "src": "Comparar manos de 2, 4 y 6 años con el dial\nApretar con la palma sirve por tamaño. Girar es justo a los 2 años.",
+    "title": "Compare hands aged 2, 4 and 6 with the dial"
+   },
+   "tasks_t05": {
+    "note": "It holds 0.97 times the estimated force. Target: 1.5.",
+    "src": "Reforzar la caja para caídas de 85 cm\nAguanta 0,97 veces la fuerza estimada. Meta: 1,5.",
+    "title": "Strengthen the box for 85 cm drops"
+   },
+   "tasks_t06": {
+    "note": "They still show the earlier upright box.",
+    "src": "Actualizar Try it y Build it\nAún muestran la caja vertical anterior.",
+    "title": "Update Try it and Build it"
+   },
+   "tasks_t07": {
+    "note": "Only these three parts, to try them on the bench without the box.",
+    "src": "Comprar Atom, pantalla y dial con pulsador\nSolo estas tres piezas, para probarlas en mesa sin caja.",
+    "title": "Buy Atom, screen and push dial"
+   },
+   "tasks_t08": {
+    "note": "If it lacks them, the board has to change.",
+    "src": "Confirmar 8 pines libres del Atom\nSi no los tiene, hay que cambiar de placa.",
+    "title": "Confirm 8 free pins on the Atom"
+   },
+   "tasks_t09": {
+    "note": "The model uses assumed sizes.",
+    "src": "Medir pantalla, USB y dial comprados\nEl modelo usa medidas supuestas.",
+    "title": "Measure the purchased screen, USB and dial"
+   },
+   "tasks_t10": {
+    "note": "A typical one needs 4 to 8.5 N. That may tire a 2-year-old.",
+    "src": "Probar pulsador: mantenerlo 10 segundos\nUno típico pide de 4 a 8,5 N. Puede cansar a los 2 años.",
+    "title": "Test the push switch: hold it for 10 seconds"
+   },
+   "tasks_t11": {
+    "note": "",
+    "src": "Ajustar la caja a las medidas reales\n",
+    "title": "Adjust the box to the real measurements"
+   },
+   "tasks_t12": {
+    "note": "The screen shows photo and name.",
+    "src": "Elegir entre 3 personas con el dial\nLa pantalla muestra foto y nombre.",
+    "title": "Choose between 3 people with the dial"
+   },
+   "tasks_t13": {
+    "note": "Green ring and a short sound at the start. Under 1 second is not sent.",
+    "src": "Grabar al mantener presionado\nAro verde y sonido corto al empezar. Menos de 1 segundo no se envía.",
+    "title": "Record while pressed and held"
+   },
+   "tasks_t14": {
+    "note": "",
+    "src": "Enviar el audio por Telegram\n",
+    "title": "Send the audio through Telegram"
+   },
+   "tasks_t15": {
+    "note": "",
+    "src": "Recibir y reproducir respuestas\n",
+    "title": "Receive and play replies"
+   },
+   "tasks_t16": {
+    "note": "No app or message should be able to raise it.",
+    "src": "Fijar un tope de volumen\nQue ninguna app ni mensaje pueda subirlo.",
+    "title": "Set a volume cap"
+   },
+   "tasks_t17": {
+    "note": "About 134 g of PETG and 6 g of TPU, plus supports.",
+    "src": "Imprimir las piezas\nUnos 134 g de PETG y 6 g de TPU, más soportes.",
+    "title": "Print the parts"
+   },
+   "tasks_t18": {
+    "note": "The model gave no clear result.",
+    "src": "Revisar el roce entre aro de luz y dial\nEl modelo no dio un resultado claro.",
+    "title": "Check for rubbing between light ring and dial"
+   },
+   "tasks_t19": {
+    "note": "",
+    "src": "Montar la primera unidad\n",
+    "title": "Assemble the first unit"
+   },
+   "tasks_t20": {
+    "note": "Before closing the box.",
+    "src": "Una hora encendida en mesa, revisando calor\nAntes de cerrar la caja.",
+    "title": "Run for one hour on the bench, checking heat"
+   },
+   "tasks_t21": {
+    "note": "Includes drops on the edge of the dial.",
+    "src": "Romper una unidad: 5 caídas desde 85 cm\nIncluye caídas sobre el borde del dial.",
+    "title": "Break one unit: 5 drops from 85 cm"
+   },
+   "tasks_t22": {
+    "note": "",
+    "src": "Tirar del dial con 90 N después de las caídas\n",
+    "title": "Pull the dial with 90 N after the drops"
+   },
+   "tasks_t23": {
+    "note": "Our own targets: 55 dB at 50 cm and 80 dB right at the slots.",
+    "src": "Medir el volumen máximo\nMetas propias: 55 dB a 50 cm y 80 dB pegado a las ranuras.",
+    "title": "Measure maximum volume"
+   },
+   "tasks_t24": {
+    "note": "Before a child uses it.",
+    "src": "Revisión de una unidad por alguien cualificado\nAntes de que la use un niño.",
+    "title": "Review of one unit by a qualified person"
+   },
+   "tasks_t25": {
+    "note": "Continue only if the children ask for it themselves.",
+    "src": "Probar Button Box gratis en una tablet 2 semanas\nSeguir solo si los niños lo piden solos.",
+    "title": "Try Button Box free on a tablet for 2 weeks"
+   },
+   "tasks_t26": {
+    "note": "With a cable it is not suitable for children under 3.",
+    "src": "Decidir la versión con batería encerrada\nCon cable no es adecuada para menores de 3 años.",
+    "title": "Decide on the version with an enclosed battery"
+   },
+   "tasks_t27": {
+    "note": "Only with the battery version, once reviewed.",
+    "src": "Prueba con 5 familias\nSolo con la versión de batería ya revisada.",
+    "title": "Trial with 5 families"
+   },
+   "tasks_t29": {
+    "note": "",
+    "src": "Video y página de preventa\n",
+    "title": "Presale video and page"
+   },
+   "tasks_t30": {
+    "note": "Condition for investing in certification.",
+    "src": "100 pagos en 60 días\nCondición para invertir en certificación.",
+    "title": "100 payments in 60 days"
+   }
+  }
+ }
+}
