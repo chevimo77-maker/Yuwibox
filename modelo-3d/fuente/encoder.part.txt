@@ -1,0 +1,19 @@
+partdown 2
+part "Encoder con pulsador" {
+  mass 7 g
+  color "#b9bec4"
+  bought
+  designation "EC11 rotary encoder with push switch, M7 bushing 7 mm, 20 mm D shaft, 20 detents"
+  // rough: medidas tipicas EC11, midelo al recibirlo
+  sketch can_plan on xy(20.6) { can = rect(12, 12.4) }
+  can = extrude(can_plan, 6.5, down: true)
+  sketch bush_plan on can.start { bush = circle(d: 6.9) - circle(d: 6.05) }
+  bush = extrude(bush_plan, 7)
+  sketch nut_plan on xy(23.1) { nut = ngon(6, across: 10) - circle(d: 6.05) }
+  nut = extrude(nut_plan, 2.4)
+  sketch pin_plan on can.end { pins = rect(1, 1, center: [-5, -5.5]) + rect(1, 1, center: [0, -5.5]) + rect(1, 1, center: [5, -5.5]) + rect(1, 1, center: [-2.5, 5.5]) + rect(1, 1, center: [2.5, 5.5]) }
+  pins = extrude(pin_plan, 3.5)
+  sketch shaft_plan on xy(21) { room = circle(d: 6.1) }
+  shaft_room = cut(shaft_plan, depth: 5.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

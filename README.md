@@ -1,6 +1,32 @@
 # YuwiBox
 
-Tracker del prototipo de YuwiBox, una caja de mensajes de voz para niños pequeños.
+Prototipo de una caja de mensajes de voz para niños pequeños, con pantalla y un solo dial. El nombre es provisional.
 
-- `index.html`: la página completa, en un solo archivo.
-- Los datos (tareas, compras, riesgos y bitácora) no están aquí. Viven en la base de datos del artefacto en claude.ai, así que fuera de allí la página abre sin datos.
+**No es un producto terminado ni certificado. No se la des a un niño.**
+
+| Carpeta | Contenido |
+|---|---|
+| `index.html` | Tracker del prototipo. Los datos viven en claude.ai, así que aquí abre sin ellos |
+| `modelo-3d/fuente/` | Archivos fuente del modelo 3D, en Partdown |
+| `modelo-3d/stl/` | Piezas para imprimir, en milímetros. `bands.stl` se imprime dos veces, en TPU |
+
+## Estado del modelo
+
+Son estimaciones por simulación. Nadie ha impreso ni montado la caja.
+
+| Prueba | Factor | Mínimo |
+|---|---|---|
+| Caída de 85 cm, recta sobre el dial: cuerpo | 1,58 | 1,5 |
+| La misma, con el golpe repartido 3 a 1 entre los lados | 1,22, no pasa | 1,5 |
+| Tirón del dial, unos 9 kg: aro de luz | 7,1 | 2 |
+
+## Antes de imprimir
+
+- Mide la pantalla, el encoder y el cable: sus medidas en el modelo son aproximadas.
+- Pide a una persona cualificada que revise el diseño antes de usarlo.
+
+## Riesgos abiertos
+
+- Con cable, no es adecuada para menores de 3 años: un cable puede estrangular.
+- El volumen solo lo limitará el programa, que todavía no existe.
+- Falta la prueba de caída real, desde 85 cm.

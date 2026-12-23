@@ -1,0 +1,288 @@
+{
+ "title": "Compare sizes",
+ "about": "Manos de 2, 4 y 6 años en el dial",
+ "show": "model",
+ "format": "3.134",
+ "headline": "Dial {dialw:0} mm, palma {Wh:0} mm",
+ "note": "El contorno es una mano dibujada con medidas reales de largo y ancho. Su forma es aproximada. Datos: Snyder y otros, 1975 (EE. UU.), en math.nist.gov/~SRessler/anthrokids.",
+ "look": "top",
+ "let": {
+  "Lh": "if(edad < 3, if(talla < 0.5, 92, if(talla < 1.5, 102, 113)), if(edad < 5, if(talla < 0.5, 105, if(talla < 1.5, 116, 127)), if(talla < 0.5, 116, if(talla < 1.5, 128, 141))))",
+  "Wh": "if(edad < 3, if(talla < 0.5, 42, if(talla < 1.5, 50, 56)), if(edad < 5, if(talla < 0.5, 47, if(talla < 1.5, 54, 60)), if(talla < 0.5, 52, if(talla < 1.5, 59, 65))))",
+  "Gh": "if(edad < 3, if(talla < 0.5, 22.6, if(talla < 1.5, 27.4, 31.3)), if(edad < 5, if(talla < 0.5, 27.2, if(talla < 1.5, 31.6, 34.9)), if(talla < 0.5, 30.8, if(talla < 1.5, 35.4, 38.6))))",
+  "kx": "body.dial_x",
+  "ky": "body.dial_y",
+  "wrist": "ky - 0.3 * Lh",
+  "u": "x - kx",
+  "v": "y - wrist",
+  "qa": "abs(u) - 0.5 * Wh + 0.2 * Wh",
+  "qb": "abs(v - 0.3 * Lh) - 0.27 * Lh + 0.2 * Wh",
+  "dpalm": "sqrt(max(qa, 0)^2 + max(qb, 0)^2) + min(max(qa, qb), 0) - 0.2 * Wh",
+  "fix": "(-0.44 - (-0.37)) * Wh",
+  "fiy": "(0.93 - 0.5) * Lh - 0.118 * Wh",
+  "fit": "max(0, min(1, ((u - (-0.37) * Wh) * fix + (v - 0.5 * Lh) * fiy) / (fix^2 + fiy^2)))",
+  "fi": "sqrt((u - (-0.37) * Wh - fit * fix)^2 + (v - 0.5 * Lh - fit * fiy)^2) - 0.118 * Wh",
+  "fmx": "(-0.14 - (-0.125)) * Wh",
+  "fmy": "(1.0 - 0.5) * Lh - 0.118 * Wh",
+  "fmt": "max(0, min(1, ((u - (-0.125) * Wh) * fmx + (v - 0.5 * Lh) * fmy) / (fmx^2 + fmy^2)))",
+  "fm": "sqrt((u - (-0.125) * Wh - fmt * fmx)^2 + (v - 0.5 * Lh - fmt * fmy)^2) - 0.118 * Wh",
+  "frx": "(0.15 - (0.125)) * Wh",
+  "fry": "(0.94 - 0.5) * Lh - 0.115 * Wh",
+  "frt": "max(0, min(1, ((u - (0.125) * Wh) * frx + (v - 0.5 * Lh) * fry) / (frx^2 + fry^2)))",
+  "fr": "sqrt((u - (0.125) * Wh - frt * frx)^2 + (v - 0.5 * Lh - frt * fry)^2) - 0.115 * Wh",
+  "fpx": "(0.45 - (0.36)) * Wh",
+  "fpy": "(0.8 - 0.48) * Lh - 0.105 * Wh",
+  "fpt": "max(0, min(1, ((u - (0.36) * Wh) * fpx + (v - 0.48 * Lh) * fpy) / (fpx^2 + fpy^2)))",
+  "fp": "sqrt((u - (0.36) * Wh - fpt * fpx)^2 + (v - 0.48 * Lh - fpt * fpy)^2) - 0.105 * Wh",
+  "ftx": "(-0.8 - (-0.34)) * Wh",
+  "fty": "(0.56 - 0.2) * Lh - 0.13 * Wh",
+  "ftt": "max(0, min(1, ((u - (-0.34) * Wh) * ftx + (v - 0.2 * Lh) * fty) / (ftx^2 + fty^2)))",
+  "ft": "sqrt((u - (-0.34) * Wh - ftt * ftx)^2 + (v - 0.2 * Lh - ftt * fty)^2) - 0.13 * Wh",
+  "dhand": "min(dpalm, fi, fm, fr, fp, ft)",
+  "dialw": "knob.base_d",
+  "over": "max(0, min(ky + 0.7 * Lh, body.screen_y + 18.4 mm) - (body.screen_y - 18.4 mm))"
+ },
+ "rows": [
+  {
+   "name": "Edad",
+   "slider": "edad",
+   "range": [
+    2,
+    6
+   ],
+   "step": 2,
+   "start": 2,
+   "value": "{edad:0} años"
+  },
+  {
+   "name": "Tamaño de mano",
+   "slider": "talla",
+   "range": [
+    0,
+    2
+   ],
+   "step": 1,
+   "start": 1,
+   "value": "0 chica, 1 media, 2 grande",
+   "warn": "0",
+   "note": "Chica y grande son los percentiles 5 y 95 de esa edad."
+  },
+  {
+   "name": "Palma más allá del dial",
+   "parts": [
+    "knob"
+   ],
+   "value": "{(Wh - dialw) / 2:1} mm por lado",
+   "warn": "dialw - Wh",
+   "color": "#2f5ad8",
+   "note": "Si la palma es más ancha que el dial, puede apretarlo con toda la mano."
+  },
+  {
+   "name": "Largo de la mano",
+   "value": "{Lh:0} mm",
+   "warn": "0"
+  },
+  {
+   "name": "Mano cerrada en aro",
+   "value": "Ø {Gh:0} mm",
+   "warn": "0",
+   "note": "Es el aro que forman pulgar y dedo medio al tocarse. El dial es mayor en casi todos los casos, así que se gira con las yemas y no cerrando la mano."
+  },
+  {
+   "name": "Dedos sobre la pantalla",
+   "value": "{over:0} de 37 mm",
+   "warn": "0",
+   "note": "Con la palma en el dial y la mano desde el frente, los dedos tapan parte de la foto. Es una estimación del dibujo."
+  },
+  {
+   "name": "Fuerza para apretar",
+   "value": "4 a 8.5 N",
+   "warn": "0",
+   "note": "Dato de un encoder EC11E de Alps Alpine; mide el tuyo. No encontré datos de fuerza a los 2 años que pudiera leer: pruébalo manteniendo apretado 10 segundos."
+  }
+ ],
+ "maps": [
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 72 mm",
+     "ky - 50 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx - 12 mm",
+     "ky + 0 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 72 mm",
+     "ky + 0 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx - 12 mm",
+     "ky + 50 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 72 mm",
+     "ky + 50 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx - 12 mm",
+     "ky + 100 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 12 mm",
+     "ky - 50 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx + 48 mm",
+     "ky + 0 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 12 mm",
+     "ky + 0 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx + 48 mm",
+     "ky + 50 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Mano",
+   "value": "if(abs(dhand) < 0.9, 1)",
+   "range": [
+    0,
+    1
+   ],
+   "colors": [
+    "#e0452f"
+   ],
+   "slice": [
+    [
+     "kx - 12 mm",
+     "ky + 50 mm",
+     "knob.zmax + 0.8 mm"
+    ],
+    [
+     "kx + 48 mm",
+     "ky + 100 mm",
+     "knob.zmax + 0.8 mm"
+    ]
+   ]
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "kx - Wh / 2",
+    "wrist - 5 mm",
+    "knob.zmax + 0.8 mm"
+   ],
+   "to": [
+    "kx + Wh / 2",
+    "wrist - 5 mm",
+    "knob.zmax + 0.8 mm"
+   ],
+   "text": "Palma {length as length:0}",
+   "color": "#2f6fe0"
+  },
+  {
+   "from": [
+    "kx + Wh / 2 + 16 mm",
+    "wrist",
+    "knob.zmax + 0.8 mm"
+   ],
+   "to": [
+    "kx + Wh / 2 + 16 mm",
+    "ky + 0.7 * Lh",
+    "knob.zmax + 0.8 mm"
+   ],
+   "text": "Mano {length as length:0}",
+   "color": "#2a9d5c"
+  },
+  {
+   "from": [
+    "kx - dialw / 2",
+    "ky",
+    "knob.zmax + 0.8 mm"
+   ],
+   "to": [
+    "kx + dialw / 2",
+    "ky",
+    "knob.zmax + 0.8 mm"
+   ],
+   "text": "Dial {length as length:1}",
+   "color": "#e07b1f"
+  }
+ ]
+}

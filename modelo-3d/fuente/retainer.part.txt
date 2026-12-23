@@ -1,0 +1,11 @@
+partdown 2
+part "Arandela de retención" {
+  material "Nylon" (density: 0.00114 g/mm3)
+  color "#f4f4f0"
+  bought
+  designation "Nylon retaining washer for M3 screw, about 6 mm outside, max. 1 mm thick"
+  // why: deja el tornillo preso en la tapa aunque se afloje
+  sketch ring_plan on xy { ring_shape = circle(d: 6) - circle(d: 2.7) }
+  ring_body = extrude(ring_plan, 0.8, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

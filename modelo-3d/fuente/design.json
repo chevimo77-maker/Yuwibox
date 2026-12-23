@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T10:05:00Z"
+ },
+ "title": "Caja de voz con dial",
+ "units": "metric",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Gira, aprieta y manda un mensaje"
+  },
+  {
+   "title": "Build it",
+   "about": "Imprimir, comprar y montar la caja"
+  },
+  {
+   "title": "Compare sizes",
+   "about": "Manos de 2, 4 y 6 años en el dial"
+  }
+ ]
+}

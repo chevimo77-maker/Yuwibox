@@ -1,0 +1,12 @@
+partdown 2
+part "Banda antideslizante" {
+  material "TPU" (density: 0.00121 g/mm3)
+  color "#5f7f9f"
+  made by print(walls: 3, infill: 100)
+  or made by "cut to order", material "Silicone 60A" (density: 0.00115 g/mm3)
+  // why: ala ancha dentro de la tapa, para que no se pueda arrancar ni morder
+  sketch section on yz(-37.3) { band = rect(12, 1.35, center: [0, 1.975]) + rect(7.8, 2.9, center: [0, 0.85]) }
+  band = extrude(section, 74.6)
+  frame print_bed = place(band.top, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

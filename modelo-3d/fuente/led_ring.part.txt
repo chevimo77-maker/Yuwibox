@@ -1,0 +1,13 @@
+partdown 2
+part "Anillo de 16 LED" {
+  mass 6 g
+  color "#22313a"
+  bought
+  designation "NeoPixel Ring, 16 x WS2812, 44.5 mm outside, 31.7 mm inside"
+  sketch pcb_plan on xy(27.7) { pcb = circle(d: 44.5) - circle(d: 31.7) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch led_plan on pcb.top { leds = turn(spin(rect(5, 5, center: [19.05, 0]), count: 16), 11.25 deg) }
+  leds = extrude(led_plan, 1.6)
+  color leds "#f4f6f2"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

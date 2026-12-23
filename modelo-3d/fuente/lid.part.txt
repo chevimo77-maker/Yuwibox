@@ -1,0 +1,92 @@
+partdown 2
+part "Tapa" {
+  material "PETG"
+  color "#8fbce0"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use body = part("body.part")
+  param thick: length = 3 in 2.6..4 "Grosor"
+  let w = body.width - 2 * body.wall - 0.5
+  let d = body.depth - 2 * body.wall - 0.5
+  sketch plan on xy { outline = rect(w, d, corner: body.corner - body.wall - 0.25) }
+  plate = extrude(plan, thick)
+
+  // Lomos sobre los canales de las bandas antideslizantes
+  param band_front: length = -26 in -30..-20 "Banda delantera"
+  param band_back: length = 26 in 20..29 "Banda trasera"
+  sketch ridge_plan on xy { ridges = rect(w, 14.8, center: [0, band_front]) + rect(w, 14.8, center: [0, band_back]) }
+  ridges = extrude(ridge_plan, 4.1)
+
+  // Cuellos de los tornillos
+  let spots = grid(center: [0, 0], count: [2, 2], step: [2 * body.post_x, 2 * body.post_y])
+  // why: esquinas gruesas; un cuello suelto se arrancaba al empujar las columnas
+  sketch collar_plan on xy {
+    c = slot(from: [body.post_x, body.post_y], to: [body.post_x + 4, body.post_y + 4], width: 12)
+    edge = rect(w, d, corner: body.corner - body.wall - 0.25)
+    collars = (c + mirror(c, across: y) + mirror(c, across: x) + turn(c, 180 deg)) & edge
+  }
+  collars = extrude(collar_plan, 5.95)
+
+  // Cuna del Atom: cuatro patas con escalon
+  sketch cradle_plan on xy { feet = repeat(rect(6, 6), at: grid(center: [0, 21], count: [2, 2], step: [25, 25])) }
+  feet = extrude(cradle_plan, 13)
+  sketch atom_plan on xy(14) { atom = rect(24.5, 24.5, center: [0, 21], corner: 2) }
+  atom_seat = cut(atom_plan, depth: 5.9)
+  // A la derecha, patas mas bajas para dejar sitio al enchufe
+  sketch low_plan on xy(14) { low = rect(8, 23.6, center: [14, 21]) }
+  low_feet = cut(low_plan, depth: 4.9)
+
+  // Cuatro columnas bajo el soporte del dial
+  // why: si alguien se apoya en el dial o la caja cae sobre el, la fuerza pasa a la tapa
+  sketch pillar_plan on xy { pillars = repeat(rect(7, 7, corner: 1), at: ring(center: [body.dial_x, body.dial_y], d: 28, count: 4)) }
+  // why: quedan 0,5 mm libres para que los postes trabajen primero
+  pillars = extrude(pillar_plan, 20.1)
+
+  // Nervios que llevan la fuerza de las columnas hacia los tornillos
+  sketch rib_plan on xy {
+    long_ribs = rect(2.8, 66, center: [30, 0]) + rect(2.8, 66, center: [-30, 0])
+    cross_ribs = rect(60, 2.8, center: [0, body.dial_y + 14]) + rect(20, 2.8, center: [-20.4, body.dial_y]) + rect(20, 2.8, center: [20.4, body.dial_y]) + rect(47, 2.8, center: [0, body.dial_y - 14])
+    ribs = (long_ribs + cross_ribs)
+  }
+  ribs = extrude(rib_plan, 11)
+  // Union baja de los nervios con las esquinas gruesas
+  sketch link_plan on xy { links = rect(56, 6, center: [0, -39]) + rect(6, 72, center: [30, 0]) + rect(6, 72, center: [-30, 0]) }
+  links = extrude(link_plan, 5.9)
+
+  // Taco para atar el cable con brida
+  sketch block_plan on xy { block = rect(8, 9, center: [body.cable_x, 41.5]) }
+  tie_block = extrude(block_plan, 8)
+  sketch tongue_plan on xy { tongue = rect(body.cable_w - 0.5, 4, center: [body.cable_x, body.depth / 2 - 2.3]) }
+  tongue = extrude(tongue_plan, 7.4)
+  sketch groove_plan on xz(-35) { groove = circle(d: body.cable_w - 0.4, center: [body.cable_x, 9]) }
+  groove = cut(groove_plan, depth: 16)
+  // why: la brida pasa por dentro del taco; asi no asoma por debajo
+  sketch tie_plan on yz(body.cable_x + 6) { tie = rect(5, 1.8, center: [41.5, 4.2]) }
+  tie_tunnel = cut(tie_plan, depth: 12)
+
+  // Canales en T: la banda entra de lado y la pared del cuerpo la encierra
+  sketch wide_plan on yz(-w / 2 - 1) { wide = rect(12.6, 1.6, center: [band_front, 2]) + rect(12.6, 1.6, center: [band_back, 2]) }
+  wide_slots = cut(wide_plan)
+  sketch narrow_plan on xy(1.6) { narrow = rect(w + 2, 8.4, center: [0, band_front]) + rect(w + 2, 8.4, center: [0, band_back]) }
+  narrow_slots = cut(narrow_plan, depth: 3)
+
+  // Datos grabados en la base, como en un producto terminado
+  // why: recuerdan el cargador correcto y que un adulto la desenchufe
+  sketch label_plan on plate.bottom {
+    line_a = text("USB-C   5 V   1 A", height: 4.6, font: bold, at: [0, 6.6], align: center)
+    line_b = text("Usar con un adulto", height: 4, font: sans, at: [0, -2.4], align: center)
+    line_c = text("Desenchufar al terminar", height: 4, font: sans, at: [0, -10.4], align: center)
+  }
+  label = cut(label_plan, depth: 0.4)
+
+  bolt_holes = hole(plate.bottom, at: spots, d: 3.4, counterbore_d: 6.6, counterbore_depth: 2)
+  washers = hole(collars.top, at: spots, d: 6.6, depth: 0.95)
+  frame band_1 = place(origin: [0, band_front, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame band_2 = place(origin: [0, band_back, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Atom girado: su USB mira a la derecha y el cable sale recto hacia atras
+  frame atom_at = place(origin: [0, 21, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seats = axis(bolt_holes, at: plate.bottom)
+  frame washer_spots = axis(washers, at: collars.top)
+}

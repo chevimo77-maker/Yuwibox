@@ -1,0 +1,26 @@
+partdown 2
+part "Soporte del dial" {
+  material "PETG"
+  color "#8fbce0"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: mide la rosca de tu encoder (M7)
+  param bush_d: length = 7.2 in 6.8..9.5 "Agujero de la rosca"
+  sketch plate_plan on xy(20.6) { plate = (rect(47.4, 43, corner: 3) + circle(d: 43.8)) & rect(74.6, 94.6, center: [0, 24.5], corner: 13.3) }
+  plate = extrude(plate_plan, 2.5)
+  // Pestanas que aprietan el anillo de LED contra el aro
+  sketch lift_plan on plate.top { lift = (circle(d: 43.8) - circle(d: 34.6)) - rect(60, 12) - rect(12, 60) }
+  lift = extrude(lift_plan, 4.6)
+  // Tope: aqui se apoya la brida tras 0,85 mm
+  // why: un golpe o una pisada en el dial va a la tapa y a los postes, no al aro de luz
+  sketch stop_plan on plate.top { stop = circle(d: 30.4) - circle(d: 22) }
+  stop = extrude(stop_plan, 2.95)
+  // why: valla que separa los cables de los LED de la brida que gira
+  sketch fence_plan on plate.top { fence = circle(d: 35) - circle(d: 32.6) }
+  fence = extrude(fence_plan, 3.3)
+  bush = hole(plate.bottom, at: [0, 0], d: bush_d)
+  screws = hole(plate.bottom, at: [[-20.2, -18], [20.2, -18], [-20.2, 18], [20.2, 18]], d: 2.8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.bottom)
+  frame print_bed = place(plate.bottom, at: [12, 0])
+}

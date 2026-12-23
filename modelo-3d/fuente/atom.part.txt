@@ -1,0 +1,20 @@
+partdown 2
+part "Atom VoiceS3R" {
+  mass 9.3 g
+  color "#e8e9ea"
+  bought
+  designation "M5Stack Atom VoiceS3R (C126-ECHO), 24 x 24 x 16.8 mm"
+  // rough: posicion de USB y conector, sin confirmar
+  sketch case_plan on xy(8.1) { case_shape = rect(24, 24, center: [0, 21], corner: 2.5) }
+  case = extrude(case_plan, 16.8)
+  edge_soft = fillet(edges(case.top, case.sides), 1)
+  sketch usb_plan on case.back { usb = slot(from: [2.2, 12.6], to: [7.8, 12.6], width: 3.4) }
+  usb = cut(usb_plan, depth: 5)
+  sketch grove_plan on case.back { grove = rect(8.4, 4.4, center: [-5.4, 12.6]) }
+  grove = cut(grove_plan, depth: 5)
+  sketch strip_plan on case.bottom { strips = rect(2.5, 12.7, center: [-8.5, -21]) + rect(2.5, 10.2, center: [8.5, -21]) }
+  strips = extrude(strip_plan, 2.5)
+  color strips "#2b2d30"
+  frame middle = place(origin: [0, 21, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

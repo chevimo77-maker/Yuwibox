@@ -1,0 +1,14 @@
+partdown 2
+part "Brida del dial" {
+  material "PETG"
+  color "#2c55cf"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: mas ancha que el agujero del aro, para que el dial no salga al tirar
+  sketch disc_plan on xy(26.9) { disc = circle(d: 30.6) - circle(d: 8.6) }
+  disc = extrude(disc_plan, 3)
+  screws = hole(disc.bottom, at: ring(center: [0, 0], d: 16, count: 3, start: 90 deg), d: 2.8, counterbore_d: 5.2, counterbore_depth: 1.5)
+  frame print_bed = place(disc.top, at: [10, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: disc.bottom)
+}

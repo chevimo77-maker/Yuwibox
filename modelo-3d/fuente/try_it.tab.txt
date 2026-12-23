@@ -1,0 +1,778 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "2.118",
+ "physics": 6,
+ "result": "simulated",
+ "place": "playroom",
+ "floor": {
+  "z": -420
+ },
+ "design": {
+  "flexible": [
+   "rotary",
+   "key_switch"
+  ]
+ },
+ "props": {
+  "table": {
+   "fixed": true,
+   "at": [
+    165,
+    20,
+    -16.2
+   ],
+   "material": "Beech",
+   "shapes": [
+    {
+     "box": [
+      640,
+      440,
+      30
+     ],
+     "round": 14,
+     "color": "#ecd9b6",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      44,
+      390
+     ],
+     "at": [
+      -270,
+      -170,
+      -210
+     ],
+     "color": "#e3c99c",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      44,
+      390
+     ],
+     "at": [
+      270,
+      -170,
+      -210
+     ],
+     "color": "#e3c99c",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      44,
+      390
+     ],
+     "at": [
+      -270,
+      170,
+      -210
+     ],
+     "color": "#e3c99c",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      44,
+      390
+     ],
+     "at": [
+      270,
+      170,
+      -210
+     ],
+     "color": "#e3c99c",
+     "finish": "wood"
+    }
+   ]
+  },
+  "display": {
+   "on": "design",
+   "at": [
+    0,
+    -43.75,
+    "body.screen_z"
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      58,
+      43.5,
+      0.3
+     ],
+     "color": "#ffc857",
+     "text": "Abuelo",
+     "ink": "#2b2d42",
+     "ghost": true,
+     "finish": "glow"
+    }
+   ]
+  },
+  "phone0": {
+   "at": [
+    160,
+    75,
+    79.8
+   ],
+   "turn": [
+    75,
+    0,
+    14
+   ],
+   "grams": "260 g",
+   "material": "Glass",
+   "shapes": [
+    {
+     "box": [
+      69,
+      96,
+      1
+     ],
+     "at": [
+      0,
+      20,
+      5
+     ],
+     "color": "#3a3f4b",
+     "text": " ",
+     "ink": "#ffffff"
+    },
+    {
+     "box": [
+      78,
+      150,
+      9
+     ],
+     "round": 8,
+     "color": "#262a33"
+    },
+    {
+     "box": [
+      69,
+      36,
+      1
+     ],
+     "at": [
+      0,
+      -50,
+      5
+     ],
+     "color": "#ff9f80",
+     "text": "Abuela",
+     "ink": "#2b2d42"
+    },
+    {
+     "box": [
+      84,
+      84,
+      8
+     ],
+     "at": [
+      0,
+      -74.7,
+      -14.9
+     ],
+     "turn": [
+      -75,
+      0,
+      0
+     ],
+     "round": 3,
+     "color": "#d8a35f",
+     "finish": "wood"
+    }
+   ]
+  },
+  "phone1": {
+   "at": [
+    255,
+    55,
+    79.8
+   ],
+   "turn": [
+    75,
+    0,
+    14
+   ],
+   "grams": "260 g",
+   "material": "Glass",
+   "shapes": [
+    {
+     "box": [
+      69,
+      96,
+      1
+     ],
+     "at": [
+      0,
+      20,
+      5
+     ],
+     "color": "#3a3f4b",
+     "text": " ",
+     "ink": "#ffffff"
+    },
+    {
+     "box": [
+      78,
+      150,
+      9
+     ],
+     "round": 8,
+     "color": "#262a33"
+    },
+    {
+     "box": [
+      69,
+      36,
+      1
+     ],
+     "at": [
+      0,
+      -50,
+      5
+     ],
+     "color": "#ffc857",
+     "text": "Abuelo",
+     "ink": "#2b2d42"
+    },
+    {
+     "box": [
+      84,
+      84,
+      8
+     ],
+     "at": [
+      0,
+      -74.7,
+      -14.9
+     ],
+     "turn": [
+      -75,
+      0,
+      0
+     ],
+     "round": 3,
+     "color": "#d8a35f",
+     "finish": "wood"
+    }
+   ]
+  },
+  "phone2": {
+   "at": [
+    350,
+    35,
+    79.8
+   ],
+   "turn": [
+    75,
+    0,
+    14
+   ],
+   "grams": "260 g",
+   "material": "Glass",
+   "shapes": [
+    {
+     "box": [
+      69,
+      96,
+      1
+     ],
+     "at": [
+      0,
+      20,
+      5
+     ],
+     "color": "#3a3f4b",
+     "text": " ",
+     "ink": "#ffffff"
+    },
+    {
+     "box": [
+      78,
+      150,
+      9
+     ],
+     "round": 8,
+     "color": "#262a33"
+    },
+    {
+     "box": [
+      69,
+      36,
+      1
+     ],
+     "at": [
+      0,
+      -50,
+      5
+     ],
+     "color": "#7cc6fe",
+     "text": "Tía",
+     "ink": "#2b2d42"
+    },
+    {
+     "box": [
+      84,
+      84,
+      8
+     ],
+     "at": [
+      0,
+      -74.7,
+      -14.9
+     ],
+     "turn": [
+      -75,
+      0,
+      0
+     ],
+     "round": 3,
+     "color": "#d8a35f",
+     "finish": "wood"
+    }
+   ]
+  },
+  "voice": {
+   "at": [
+    0,
+    -10,
+    185
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": [
+      9,
+      9,
+      14
+     ],
+     "at": [
+      -28,
+      0,
+      0
+     ],
+     "color": "#2fbf71",
+     "ghost": true,
+     "finish": "glow"
+    },
+    {
+     "ball": [
+      9,
+      9,
+      30
+     ],
+     "at": [
+      -14,
+      0,
+      0
+     ],
+     "color": "#2fbf71",
+     "ghost": true,
+     "finish": "glow"
+    },
+    {
+     "ball": [
+      9,
+      9,
+      46
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#2fbf71",
+     "ghost": true,
+     "finish": "glow"
+    },
+    {
+     "ball": [
+      9,
+      9,
+      26
+     ],
+     "at": [
+      14,
+      0,
+      0
+     ],
+     "color": "#2fbf71",
+     "ghost": true,
+     "finish": "glow"
+    },
+    {
+     "ball": [
+      9,
+      9,
+      14
+     ],
+     "at": [
+      28,
+      0,
+      0
+     ],
+     "color": "#2fbf71",
+     "ghost": true,
+     "finish": "glow"
+    }
+   ]
+  }
+ },
+ "actors": {
+  "nina": {
+   "model": "girl",
+   "size": 0.72,
+   "at": [
+    -265,
+    -120,
+    -420
+   ],
+   "facing": 8
+  }
+ },
+ "sounds": {
+  "start": [
+   {
+    "wave": "sine",
+    "t": [
+     0
+    ],
+    "for": 0.14,
+    "hz": [
+     520,
+     780
+    ],
+    "level": [
+     0.18,
+     0
+    ]
+   }
+  ],
+  "got": [
+   {
+    "wave": "sine",
+    "t": [
+     0,
+     0.16
+    ],
+    "for": 0.22,
+    "hz": 880,
+    "level": [
+     0.2,
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   18,
+   9
+  ],
+  "at": [
+   95,
+   -30,
+   165
+  ],
+  "span": 960
+ },
+ "scenes": [
+  {
+   "title": "Mensaje de voz",
+   "seconds": 21,
+   "steps": [
+    {
+     "t": 0.3,
+     "for": 1.1,
+     "drive": "turn_dial",
+     "to": 30,
+     "by": "nina.hand_r",
+     "grip": [
+      "knob",
+      0,
+      22,
+      21
+     ],
+     "steady": true,
+     "button": "Háblale a la abuela"
+    },
+    {
+     "t": 0.4,
+     "for": 1.4,
+     "camera": {
+      "at": [
+       135,
+       -40,
+       105
+      ],
+      "span": 610
+     }
+    },
+    {
+     "t": 2.1999999999999997,
+     "for": 0.4,
+     "drive": "press",
+     "to": -3,
+     "by": "nina.hand_r",
+     "grip": [
+      "button",
+      0,
+      0,
+      151
+     ],
+     "hold": 1.9,
+     "most": 12
+    },
+    {
+     "t": 5.8999999999999995,
+     "for": 0.5,
+     "actor": "nina",
+     "look": "phone0",
+     "pose": "stand"
+    },
+    {
+     "t": 7,
+     "for": 1.1,
+     "drive": "turn_dial",
+     "to": -30,
+     "by": "nina.hand_r",
+     "grip": [
+      "knob",
+      0,
+      22,
+      21
+     ],
+     "steady": true,
+     "button": "Háblale a la tía"
+    },
+    {
+     "t": 7.1,
+     "for": 1.4,
+     "camera": {
+      "at": [
+       135,
+       -40,
+       105
+      ],
+      "span": 610
+     }
+    },
+    {
+     "t": 8.9,
+     "for": 0.4,
+     "drive": "press",
+     "to": -3,
+     "by": "nina.hand_r",
+     "grip": [
+      "button",
+      0,
+      0,
+      151
+     ],
+     "hold": 1.9,
+     "most": 12
+    },
+    {
+     "t": 12.6,
+     "for": 0.5,
+     "actor": "nina",
+     "look": "phone0",
+     "pose": "stand"
+    },
+    {
+     "t": 13.7,
+     "for": 1.1,
+     "drive": "turn_dial",
+     "to": 0,
+     "by": "nina.hand_r",
+     "grip": [
+      "knob",
+      0,
+      22,
+      21
+     ],
+     "steady": true,
+     "button": "Háblale al abuelo"
+    },
+    {
+     "t": 13.799999999999999,
+     "for": 1.4,
+     "camera": {
+      "at": [
+       135,
+       -40,
+       105
+      ],
+      "span": 610
+     }
+    },
+    {
+     "t": 15.6,
+     "for": 0.4,
+     "drive": "press",
+     "to": -3,
+     "by": "nina.hand_r",
+     "grip": [
+      "button",
+      0,
+      0,
+      151
+     ],
+     "hold": 1.9,
+     "most": 12
+    },
+    {
+     "t": 19.299999999999997,
+     "for": 0.5,
+     "actor": "nina",
+     "look": "phone0",
+     "pose": "stand"
+    }
+   ]
+  }
+ ],
+ "materials": {
+  "Beech": {
+   "like": "wood"
+  }
+ },
+ "joints": {
+  "turn_dial": {
+   "friction": "0.015 N·m",
+   "damping": "0.0002 N·m·s/deg",
+   "sound": "ratchet"
+  },
+  "press": {
+   "spring": "0.8 N/mm",
+   "rest": 0.4,
+   "damping": "0.004 N·s/mm"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "d": {
+    "joint": "turn_dial"
+   },
+   "p": {
+    "joint": "press"
+   }
+  },
+  "loop": {
+   "who": "if(d > 15, 0, if(d < -15, 2, 1))",
+   "rec": "p < -1.5",
+   "to": "if(rose(rec), who, to)",
+   "dur": "if(rec, held(rec), dur)",
+   "sent": "rose(not(rec)) * (time > 0.5) * (dur > 0.2)",
+   "fly": "clamp(since(sent) / 1.2, 0, 1)",
+   "going": "since(sent) < 1.2",
+   "got": "rose(since(sent) >= 1.2) * (dur > 0.2)",
+   "m0": "max(m0, got * is(to, 0))",
+   "v0": "if(got * is(to, 0), dur, v0)",
+   "m1": "max(m1, got * is(to, 1))",
+   "v1": "if(got * is(to, 1), dur, v1)",
+   "m2": "max(m2, got * is(to, 2))",
+   "v2": "if(got * is(to, 2), dur, v2)"
+  },
+  "outputs": [
+   {
+    "screen": "display",
+    "when": "is(who, 0)",
+    "text": "Abuela"
+   },
+   {
+    "screen": "display",
+    "when": "is(who, 1)",
+    "text": "Abuelo"
+   },
+   {
+    "screen": "display",
+    "when": "is(who, 2)",
+    "text": "Tía"
+   },
+   {
+    "change": "display",
+    "when": "is(who, 0)",
+    "color": "#ff9f80"
+   },
+   {
+    "change": "display",
+    "when": "is(who, 1)",
+    "color": "#ffc857"
+   },
+   {
+    "change": "display",
+    "when": "is(who, 2)",
+    "color": "#7cc6fe"
+   },
+   {
+    "change": "button",
+    "when": "rec",
+    "glow": 1,
+    "color": "#22c55e"
+   },
+   {
+    "change": "voice",
+    "when": "rec",
+    "opacity": 0.95
+   },
+   {
+    "change": "voice",
+    "when": "going",
+    "opacity": 0.95,
+    "scale": "1 - 0.5 * fly",
+    "shift": [
+     "fly * if(is(to, 0), 160, if(is(to, 1), 255, 350))",
+     "fly * if(is(to, 0), 80, if(is(to, 1), 60, 40))",
+     "40 * fly * (1 - fly)"
+    ]
+   },
+   {
+    "screen": "phone0",
+    "when": "m0",
+    "text": "Voz {v0:1} s"
+   },
+   {
+    "change": "phone0",
+    "when": "m0",
+    "glow": 0.35
+   },
+   {
+    "screen": "phone1",
+    "when": "m1",
+    "text": "Voz {v1:1} s"
+   },
+   {
+    "change": "phone1",
+    "when": "m1",
+    "glow": 0.35
+   },
+   {
+    "screen": "phone2",
+    "when": "m2",
+    "text": "Voz {v2:1} s"
+   },
+   {
+    "change": "phone2",
+    "when": "m2",
+    "glow": 0.35
+   },
+   {
+    "sound": "start",
+    "when": "rec"
+   },
+   {
+    "sound": "got",
+    "when": "got"
+   }
+  ]
+ },
+ "outdated": true
+}

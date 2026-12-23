@@ -1,0 +1,1772 @@
+{
+ "title": "Medidas",
+ "about": "Elige una pieza y mira sus medidas",
+ "show": "model",
+ "format": "3.134",
+ "headline": "{body.xsize:0} × {body.ysize:0} × {body.zsize:0} mm",
+ "note": "Elige una pieza de la lista. Apaga o muestra las líneas con Ver medidas.",
+ "look": "home",
+ "marks": [
+  {
+   "from": [
+    "if(medidas > 0.5, body.xmin)",
+    "body.ymin - 10 mm",
+    0
+   ],
+   "to": [
+    "if(medidas > 0.5, body.xmax)",
+    "body.ymin - 10 mm",
+    0
+   ],
+   "text": "Ancho {length as length:1}",
+   "color": "#2f6fe0"
+  },
+  {
+   "from": [
+    "if(medidas > 0.5, body.xmax + 10 mm)",
+    "body.ymin",
+    0
+   ],
+   "to": [
+    "if(medidas > 0.5, body.xmax + 10 mm)",
+    "body.ymax",
+    0
+   ],
+   "text": "Largo {length as length:1}",
+   "color": "#2a9d5c"
+  },
+  {
+   "from": [
+    "if(medidas > 0.5, body.xmin - 8 mm)",
+    "body.ymin",
+    "all.zmin"
+   ],
+   "to": [
+    "if(medidas > 0.5, body.xmin - 8 mm)",
+    "body.ymin",
+    "body.zmax"
+   ],
+   "text": "Alto de la caja {length as length:1}",
+   "color": "#e07b1f"
+  },
+  {
+   "from": [
+    "if(medidas > 0.5, body.xmax + 10 mm)",
+    "body.ymax",
+    "all.zmin"
+   ],
+   "to": [
+    "if(medidas > 0.5, body.xmax + 10 mm)",
+    "body.ymax",
+    "all.zmax"
+   ],
+   "text": "Alto con el dial {length as length:1}",
+   "color": "#8a4fd0"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Ver medidas",
+   "slider": "medidas",
+   "range": [
+    0,
+    1
+   ],
+   "step": 1,
+   "start": 1,
+   "value": "0 apaga, 1 muestra"
+  },
+  {
+   "name": "Caja completa",
+   "parts": [
+    "body",
+    "knob"
+   ],
+   "value": "{body.xsize:0} × {body.ysize:0} × {all.zsize:1} mm",
+   "look": "home",
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmin)",
+      "body.ymin - 10 mm",
+      0
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax)",
+      "body.ymin - 10 mm",
+      0
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmax + 10 mm)",
+      "body.ymin",
+      0
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax + 10 mm)",
+      "body.ymax",
+      0
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmin - 8 mm)",
+      "body.ymin",
+      "all.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmin - 8 mm)",
+      "body.ymin",
+      "body.zmax"
+     ],
+     "text": "Alto de la caja {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmax + 10 mm)",
+      "body.ymax",
+      "all.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax + 10 mm)",
+      "body.ymax",
+      "all.zmax"
+     ],
+     "text": "Alto con el dial {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Cuerpo",
+   "parts": [
+    "body"
+   ],
+   "value": "{body.xsize:1} × {body.ysize:1} × {body.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmin)",
+      "body.ymin - 9 mm",
+      "body.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax)",
+      "body.ymin - 9 mm",
+      "body.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmax + 9 mm)",
+      "body.ymin",
+      "body.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax + 9 mm)",
+      "body.ymax",
+      "body.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmin - 9 mm)",
+      "body.ymin",
+      "body.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmin - 9 mm)",
+      "body.ymin",
+      "body.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x)",
+      "body.dial_y",
+      "body.zmax + 1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmax)",
+      "body.dial_y",
+      "body.zmax + 1 mm"
+     ],
+     "text": "Centro del dial al lado {length as length:1}",
+     "color": "#8a4fd0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x)",
+      "body.ymin",
+      "body.zmax + 1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.dial_x)",
+      "body.dial_y",
+      "body.zmax + 1 mm"
+     ],
+     "text": "Centro del dial al frente {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "note": "Radio de esquinas: {body.corner as length}.",
+   "warn": "0"
+  },
+  {
+   "name": "Cuerpo por debajo",
+   "parts": [
+    "body"
+   ],
+   "value": "Pared {body.wall as length}",
+   "look": "bottom",
+   "zoom": true,
+   "hide": [
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, -body.post_x)",
+      "-body.post_y",
+      "-1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.post_x)",
+      "-body.post_y",
+      "-1 mm"
+     ],
+     "text": "Tornillos a lo ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.post_x)",
+      "-body.post_y",
+      "-1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.post_x)",
+      "body.post_y",
+      "-1 mm"
+     ],
+     "text": "Tornillos a lo largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.xmin)",
+      0,
+      "-1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.xmin + body.wall)",
+      0,
+      "-1 mm"
+     ],
+     "text": "Pared {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, -body.lcd_hole_x)",
+      "body.screen_y - body.lcd_hole_y",
+      "-1 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.lcd_hole_x)",
+      "body.screen_y - body.lcd_hole_y",
+      "-1 mm"
+     ],
+     "text": "Agujeros de pantalla {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "note": "Techo: {body.deck as length} de grosor.",
+   "warn": "0"
+  },
+  {
+   "name": "Tapa",
+   "parts": [
+    "lid"
+   ],
+   "value": "{lid.xsize:1} × {lid.ysize:1} × {lid.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, lid.xmin)",
+      "lid.ymin - 9 mm",
+      "lid.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lid.xmax)",
+      "lid.ymin - 9 mm",
+      "lid.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lid.xmax + 9 mm)",
+      "lid.ymin",
+      "lid.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lid.xmax + 9 mm)",
+      "lid.ymax",
+      "lid.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lid.xmin - 9 mm)",
+      "lid.ymin",
+      "lid.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lid.xmin - 9 mm)",
+      "lid.ymin",
+      "lid.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, -body.post_x)",
+      "body.post_y",
+      "lid.thick + 3.5 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.post_x)",
+      "body.post_y",
+      "lid.thick + 3.5 mm"
+     ],
+     "text": "Entre tornillos {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "note": "Placa de {lid.thick as length} de grosor. El alto incluye las columnas.",
+   "warn": "0"
+  },
+  {
+   "name": "Dial",
+   "parts": [
+    "knob"
+   ],
+   "value": "Ø {knob.base_d:1} × {knob.zsize:1} mm",
+   "look": [
+    1,
+    -2,
+    0.45
+   ],
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x - knob.base_d / 2)",
+      "body.dial_y - 25 mm",
+      "knob.zmax - knob.tall"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.dial_x + knob.base_d / 2)",
+      "body.dial_y - 25 mm",
+      "knob.zmax - knob.tall"
+     ],
+     "text": "Diámetro abajo {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x - knob.top_d / 2)",
+      "body.dial_y",
+      "knob.zmax + 4 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.dial_x + knob.top_d / 2)",
+      "body.dial_y",
+      "knob.zmax + 4 mm"
+     ],
+     "text": "Diámetro arriba {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x + 25 mm)",
+      "body.dial_y",
+      "knob.zmax - knob.tall"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.dial_x + 25 mm)",
+      "body.dial_y",
+      "knob.zmax"
+     ],
+     "text": "Alto visible {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, body.dial_x - 25 mm)",
+      "body.dial_y",
+      "knob.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, body.dial_x - 25 mm)",
+      "body.dial_y",
+      "knob.zmax"
+     ],
+     "text": "Alto total {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "note": "Agujero del eje: {knob.shaft_d as length:1}.",
+   "warn": "0"
+  },
+  {
+   "name": "Aro de luz",
+   "parts": [
+    "light_ring"
+   ],
+   "value": "Ø {light_ring.xsize:1} × {light_ring.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, light_ring.xmin)",
+      "light_ring.ymin - 6 mm",
+      "light_ring.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, light_ring.xmax)",
+      "light_ring.ymin - 6 mm",
+      "light_ring.zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, light_ring.xmin - 6 mm)",
+      "light_ring.ymin",
+      "light_ring.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, light_ring.xmin - 6 mm)",
+      "light_ring.ymin",
+      "light_ring.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Brida del dial",
+   "parts": [
+    "flange"
+   ],
+   "value": "Ø {flange.xsize:1} × {flange.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, flange.xmin)",
+      "flange.ymin - 5 mm",
+      "flange.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, flange.xmax)",
+      "flange.ymin - 5 mm",
+      "flange.zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, flange.xmin - 5 mm)",
+      "flange.ymin",
+      "flange.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, flange.xmin - 5 mm)",
+      "flange.ymin",
+      "flange.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Queda bajo el aro y retiene el dial.",
+   "warn": "0"
+  },
+  {
+   "name": "Soporte del dial",
+   "parts": [
+    "bracket"
+   ],
+   "value": "{bracket.xsize:1} × {bracket.ysize:1} × {bracket.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, bracket.xmin)",
+      "bracket.ymin - 6 mm",
+      "bracket.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bracket.xmax)",
+      "bracket.ymin - 6 mm",
+      "bracket.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, bracket.xmax + 6 mm)",
+      "bracket.ymin",
+      "bracket.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bracket.xmax + 6 mm)",
+      "bracket.ymax",
+      "bracket.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, bracket.xmin - 6 mm)",
+      "bracket.ymin",
+      "bracket.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bracket.xmin - 6 mm)",
+      "bracket.ymin",
+      "bracket.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Agujero de la rosca: {bracket.bush_d as length:1}.",
+   "warn": "0"
+  },
+  {
+   "name": "Marco de pantalla",
+   "parts": [
+    "screen_frame"
+   ],
+   "value": "{screen_frame.xsize:1} × {screen_frame.ysize:1} × {screen_frame.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, screen_frame.xmin)",
+      "screen_frame.ymin - 6 mm",
+      "screen_frame.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, screen_frame.xmax)",
+      "screen_frame.ymin - 6 mm",
+      "screen_frame.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, screen_frame.xmax + 6 mm)",
+      "screen_frame.ymin",
+      "screen_frame.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, screen_frame.xmax + 6 mm)",
+      "screen_frame.ymax",
+      "screen_frame.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, screen_frame.xmin - 6 mm)",
+      "screen_frame.ymin",
+      "screen_frame.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, screen_frame.xmin - 6 mm)",
+      "screen_frame.ymin",
+      "screen_frame.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Ventana",
+   "parts": [
+    "window"
+   ],
+   "value": "{window.xsize:1} × {window.ysize:1} × {window.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, window.xmin)",
+      "window.ymin - 6 mm",
+      "window.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, window.xmax)",
+      "window.ymin - 6 mm",
+      "window.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, window.xmax + 6 mm)",
+      "window.ymin",
+      "window.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, window.xmax + 6 mm)",
+      "window.ymax",
+      "window.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, window.xmin - 6 mm)",
+      "window.ymin",
+      "window.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, window.xmin - 6 mm)",
+      "window.ymin",
+      "window.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Banda de base",
+   "parts": [
+    "bands[0]"
+   ],
+   "value": "{bands[0].xsize:1} × {bands[0].ysize:1} × {bands[0].zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws",
+    "bands[1]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, bands[0].xmin)",
+      "bands[0].ymin - 6 mm",
+      "bands[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bands[0].xmax)",
+      "bands[0].ymin - 6 mm",
+      "bands[0].zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, bands[0].xmax + 6 mm)",
+      "bands[0].ymin",
+      "bands[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bands[0].xmax + 6 mm)",
+      "bands[0].ymax",
+      "bands[0].zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, bands[0].xmin - 6 mm)",
+      "bands[0].ymin",
+      "bands[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bands[0].xmin - 6 mm)",
+      "bands[0].ymin",
+      "bands[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva dos iguales.",
+   "warn": "0"
+  },
+  {
+   "name": "Pantalla LCD",
+   "parts": [
+    "lcd"
+   ],
+   "value": "{lcd.xsize:1} × {lcd.ysize:1} × {lcd.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, lcd.xmin)",
+      "lcd.ymin - 7 mm",
+      "lcd.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lcd.xmax)",
+      "lcd.ymin - 7 mm",
+      "lcd.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lcd.xmax + 7 mm)",
+      "lcd.ymin",
+      "lcd.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lcd.xmax + 7 mm)",
+      "lcd.ymax",
+      "lcd.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lcd.xmin - 7 mm)",
+      "lcd.ymin",
+      "lcd.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lcd.xmin - 7 mm)",
+      "lcd.ymin",
+      "lcd.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "El alto incluye el conector. Medida supuesta: mide la pieza real antes de imprimir.",
+   "warn": "0"
+  },
+  {
+   "name": "Atom",
+   "parts": [
+    "atom"
+   ],
+   "value": "{atom.xsize:1} × {atom.ysize:1} × {atom.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, atom.xmin)",
+      "atom.ymin - 5 mm",
+      "atom.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, atom.xmax)",
+      "atom.ymin - 5 mm",
+      "atom.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, atom.xmax + 5 mm)",
+      "atom.ymin",
+      "atom.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, atom.xmax + 5 mm)",
+      "atom.ymax",
+      "atom.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, atom.xmin - 5 mm)",
+      "atom.ymin",
+      "atom.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, atom.xmin - 5 mm)",
+      "atom.ymin",
+      "atom.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "El alto incluye los pines. Medida supuesta: mide la pieza real antes de imprimir.",
+   "warn": "0"
+  },
+  {
+   "name": "Anillo de LED",
+   "parts": [
+    "led_ring"
+   ],
+   "value": "Ø {led_ring.xsize:1} × {led_ring.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, led_ring.xmin)",
+      "led_ring.ymin - 6 mm",
+      "led_ring.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, led_ring.xmax)",
+      "led_ring.ymin - 6 mm",
+      "led_ring.zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, led_ring.xmin - 6 mm)",
+      "led_ring.ymin",
+      "led_ring.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, led_ring.xmin - 6 mm)",
+      "led_ring.ymin",
+      "led_ring.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Encoder",
+   "parts": [
+    "encoder",
+    "encoder_shaft"
+   ],
+   "value": "{encoder.xsize:1} × {encoder.ysize:1} × {encoder_shaft.zmax - encoder.zmin:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, encoder.xmin)",
+      "encoder.ymin - 4 mm",
+      "encoder.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, encoder.xmax)",
+      "encoder.ymin - 4 mm",
+      "encoder.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, encoder.xmax + 4 mm)",
+      "encoder.ymin",
+      "encoder.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, encoder.xmax + 4 mm)",
+      "encoder.ymax",
+      "encoder.zmin"
+     ],
+     "text": "Largo {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, encoder.xmin - 4 mm)",
+      "encoder.ymin",
+      "encoder.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, encoder.xmin - 4 mm)",
+      "encoder.ymin",
+      "encoder_shaft.zmax"
+     ],
+     "text": "Alto con eje {length as length:1}",
+     "color": "#e07b1f"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, encoder_shaft.xmin)",
+      "encoder.ymin",
+      "encoder_shaft.zmax + 2 mm"
+     ],
+     "to": [
+      "if(medidas > 0.5, encoder_shaft.xmax)",
+      "encoder.ymin",
+      "encoder_shaft.zmax + 2 mm"
+     ],
+     "text": "Eje {length as length:1}",
+     "color": "#8a4fd0"
+    }
+   ],
+   "note": "Medida supuesta: mide la pieza real antes de imprimir.",
+   "warn": "0"
+  },
+  {
+   "name": "Espuma",
+   "parts": [
+    "foam"
+   ],
+   "value": "{foam.xsize:1} × {foam.ysize:1} × {foam.zsize:1} mm",
+   "look": [
+    1,
+    1.6,
+    0.7
+   ],
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, foam.xmin)",
+      "foam.ymax + 3 mm",
+      "foam.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, foam.xmax)",
+      "foam.ymax + 3 mm",
+      "foam.zmin"
+     ],
+     "text": "Ancho {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, foam.xmax + 2 mm)",
+      "foam.ymin",
+      "foam.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, foam.xmax + 2 mm)",
+      "foam.ymax",
+      "foam.zmin"
+     ],
+     "text": "Grosor {length as length:1}",
+     "color": "#2a9d5c"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, foam.xmin - 3 mm)",
+      "foam.ymax",
+      "foam.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, foam.xmin - 3 mm)",
+      "foam.ymax",
+      "foam.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Taco de silicona",
+   "parts": [
+    "cushion"
+   ],
+   "value": "Ø {cushion.xsize:1} × {cushion.zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, cushion.xmin)",
+      "cushion.ymin - 1.5 mm",
+      "cushion.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, cushion.xmax)",
+      "cushion.ymin - 1.5 mm",
+      "cushion.zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, cushion.xmin - 1.5 mm)",
+      "cushion.ymin",
+      "cushion.zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, cushion.xmin - 1.5 mm)",
+      "cushion.ymin",
+      "cushion.zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "warn": "0"
+  },
+  {
+   "name": "Tornillo de tapa",
+   "parts": [
+    "lid_screws[0]"
+   ],
+   "value": "M3 × {lid_screws.length:0} mm",
+   "look": [
+    1,
+    -2,
+    0.3
+   ],
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws",
+    "lid_screws[1]",
+    "lid_screws[2]",
+    "lid_screws[3]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, lid_screws[0].xmin)",
+      "lid_screws[0].ymin - 2 mm",
+      "lid_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lid_screws[0].xmax)",
+      "lid_screws[0].ymin - 2 mm",
+      "lid_screws[0].zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lid_screws[0].xmin - 2 mm)",
+      "lid_screws[0].ymin",
+      "lid_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lid_screws[0].xmin - 2 mm)",
+      "lid_screws[0].ymin",
+      "lid_screws[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva 4. Largo de rosca: {lid_screws.length as length}.",
+   "warn": "0"
+  },
+  {
+   "name": "Tornillo de pantalla",
+   "parts": [
+    "lcd_screws[0]"
+   ],
+   "value": "M2,5 × {lcd_screws.length:0} mm",
+   "look": [
+    1,
+    -2,
+    0.3
+   ],
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "bracket_screws",
+    "flange_screws",
+    "lcd_screws[1]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, lcd_screws[0].xmin)",
+      "lcd_screws[0].ymin - 2 mm",
+      "lcd_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lcd_screws[0].xmax)",
+      "lcd_screws[0].ymin - 2 mm",
+      "lcd_screws[0].zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, lcd_screws[0].xmin - 2 mm)",
+      "lcd_screws[0].ymin",
+      "lcd_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, lcd_screws[0].xmin - 2 mm)",
+      "lcd_screws[0].ymin",
+      "lcd_screws[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva 2. Largo de rosca: {lcd_screws.length as length}.",
+   "warn": "0"
+  },
+  {
+   "name": "Tornillo del dial",
+   "parts": [
+    "bracket_screws[0]"
+   ],
+   "value": "M2,5 × {bracket_screws.length:0} mm",
+   "look": [
+    1,
+    -2,
+    0.3
+   ],
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "flange_screws",
+    "bracket_screws[1]",
+    "bracket_screws[2]",
+    "bracket_screws[3]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, bracket_screws[0].xmin)",
+      "bracket_screws[0].ymin - 2 mm",
+      "bracket_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bracket_screws[0].xmax)",
+      "bracket_screws[0].ymin - 2 mm",
+      "bracket_screws[0].zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, bracket_screws[0].xmin - 2 mm)",
+      "bracket_screws[0].ymin",
+      "bracket_screws[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, bracket_screws[0].xmin - 2 mm)",
+      "bracket_screws[0].ymin",
+      "bracket_screws[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva 7: 4 en el soporte y 3 en la brida. Largo de rosca: {bracket_screws.length as length}.",
+   "warn": "0"
+  },
+  {
+   "name": "Inserto de latón",
+   "parts": [
+    "inserts[0]"
+   ],
+   "value": "Ø {inserts[0].xsize:1} × {inserts[0].zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "lid_screws",
+    "retainers",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws",
+    "inserts[1]",
+    "inserts[2]",
+    "inserts[3]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, inserts[0].xmin)",
+      "inserts[0].ymin - 1.5 mm",
+      "inserts[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, inserts[0].xmax)",
+      "inserts[0].ymin - 1.5 mm",
+      "inserts[0].zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, inserts[0].xmin - 1.5 mm)",
+      "inserts[0].ymin",
+      "inserts[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, inserts[0].xmin - 1.5 mm)",
+      "inserts[0].ymin",
+      "inserts[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva 4.",
+   "warn": "0"
+  },
+  {
+   "name": "Arandela",
+   "parts": [
+    "retainers[0]"
+   ],
+   "value": "Ø {retainers[0].xsize:1} × {retainers[0].zsize:1} mm",
+   "look": "home",
+   "zoom": true,
+   "hide": [
+    "body",
+    "lid",
+    "bands",
+    "window",
+    "screen_frame",
+    "lcd",
+    "atom",
+    "light_ring",
+    "led_ring",
+    "knob",
+    "flange",
+    "cushion",
+    "foam",
+    "encoder",
+    "encoder_shaft",
+    "bracket",
+    "inserts",
+    "lid_screws",
+    "lcd_screws",
+    "bracket_screws",
+    "flange_screws",
+    "retainers[1]",
+    "retainers[2]",
+    "retainers[3]"
+   ],
+   "marks": [
+    {
+     "from": [
+      "if(medidas > 0.5, retainers[0].xmin)",
+      "retainers[0].ymin - 1.5 mm",
+      "retainers[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, retainers[0].xmax)",
+      "retainers[0].ymin - 1.5 mm",
+      "retainers[0].zmin"
+     ],
+     "text": "Diámetro {length as length:1}",
+     "color": "#2f6fe0"
+    },
+    {
+     "from": [
+      "if(medidas > 0.5, retainers[0].xmin - 1.5 mm)",
+      "retainers[0].ymin",
+      "retainers[0].zmin"
+     ],
+     "to": [
+      "if(medidas > 0.5, retainers[0].xmin - 1.5 mm)",
+      "retainers[0].ymin",
+      "retainers[0].zmax"
+     ],
+     "text": "Alto {length as length:1}",
+     "color": "#e07b1f"
+    }
+   ],
+   "note": "Lleva 4.",
+   "warn": "0"
+  }
+ ]
+}

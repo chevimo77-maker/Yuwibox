@@ -1,0 +1,1 @@
+{"views": [{"name": "Vista de la imagen", "look": "home"}, {"name": "Piezas por dentro", "look": "right", "section": {"axis": "x", "at": 0.5}}, {"name": "Desde abajo", "look": "bottom"}]}

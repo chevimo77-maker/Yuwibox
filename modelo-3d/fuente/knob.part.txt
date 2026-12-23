@@ -1,0 +1,46 @@
+partdown 2
+part "Dial" {
+  material "PETG"
+  color "#2f5ad8"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param base_d: length = 37.6 in 34..38.5 "Diametro abajo"
+  param top_d: length = 34.6 in 30..36 "Diametro arriba"
+  param tall: length = 16 in 12..20 "Alto del dial"
+  param flutes_n: count = 11 in 8..14 "Numero de ranuras"
+  // rough: mide el eje de tu encoder (6 mm con cara plana a 4,5 mm)
+  param shaft_d: length = 6.2 in 6..6.5 "Agujero del eje"
+  param flat: length = 4.65 in 4.5..5 "Hasta la cara plana"
+  let z0 = 36.4
+  // Cono suave con hombro redondo y filo de abajo recogido
+  // why: el filo recogido deja salir la luz verde alrededor del dial
+  let slope = (base_d - top_d) / 2 / tall
+  sketch section on xz { side = polygon([[0, z0], [base_d / 2 - 0.9, z0], [base_d / 2 - 0.07, z0 + 0.8], [top_d / 2, z0 + tall], [0, z0 + tall]]) }
+  cap = revolve(section, axis: y)
+  // Ranuras anchas para los dedos, con final redondo
+  param flute_w: length = 11.6 in 9..14 "Redondez de las ranuras"
+  param flute_deep: length = 1.5 in 0.8..2 "Hondo de las ranuras"
+  let lean = atan(slope)
+  let flute_r = base_d / 2 - flute_deep + flute_w / 2
+  frame flute_axis = place(origin: [flute_r, 0, z0], z: [0, -1, 0], x: [cos(lean), 0, sin(lean)])
+  sketch flute_plan on flute_axis { scoop = path([0, -4], line([flute_w / 2, -4]), line([flute_w / 2, 8.2]), arc([0, 8.2 + flute_w / 2], center: [0, 8.2], way: ccw)) }
+  flute = cut(flute_plan, axis: y)
+  flutes = spin(flute, count: flutes_n, about: z)
+  flute_soft = fillet(edges(flute.walls + flutes.walls, cap.sides), 0.7)
+  top_soft = fillet(edges(cap.side(side.edge[2]), cap.side(side.edge[3])), 3.6)
+  // Surco donde entra el reborde del aro: hace de tapa contra la baba
+  sketch gutter_plan on xy(z0 + 2.4) { gutter = circle(d: 28.4) - circle(d: 23.2) }
+  gutter = cut(gutter_plan, depth: 2.6)
+  // Cuello que atraviesa el aro de luz
+  sketch neck_plan on xy(z0 + 1) { neck = circle(d: 23.2) }
+  neck = extrude(neck_plan, 7.5, down: true)
+  // Agujero del eje: redondo abajo, con cara plana arriba, y sitio para el taco blando
+  sketch round_plan on xy(33.2) { bore = circle(d: shaft_d) }
+  round_bore = cut(round_plan, depth: 5)
+  sketch d_plan on xy(42.6) { bore = circle(d: shaft_d) & rect(shaft_d + 1, shaft_d, center: [0, flat - shaft_d / 2 - shaft_d / 2]) }
+  d_bore = cut(d_plan, depth: 9.6)
+  // Tres agujeros guia para unir la brida
+  pilots = hole(neck.end, at: ring(center: [0, 0], d: 16, count: 3, start: 90 deg), d: 2.1, depth: 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.top, at: [0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Tornillo M2,5" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "ISO 7380 M2.5 x {length}"
+  param length: length = 8 in 5..16 "Largo"
+  sketch head_plan on xy { head = circle(d: 4.7) }
+  head = extrude(head_plan, 1.4)
+  sketch key_plan on head.top { key = ngon(6, across: 1.5) }
+  key = cut(key_plan, depth: 0.9)
+  sketch rod_plan on xy { rod = circle(d: 2.45) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

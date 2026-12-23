@@ -1,0 +1,11 @@
+partdown 2
+part "Ventana" {
+  material "Clear polycarbonate" (density: 0.0012 g/mm3)
+  color "#dfeaf0"
+  bought
+  designation "Clear polycarbonate sheet 2 mm, cut to 56 x 43 mm"
+  // why: mas grande que el hueco de fuera, queda atrapada desde dentro
+  sketch pane_plan on xy(31.8) { pane = rect(56, 42.8, center: [0, 19.9], corner: 2.5) }
+  pane = extrude(pane_plan, 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

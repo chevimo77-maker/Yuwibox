@@ -1,0 +1,20 @@
+partdown 2
+part "Aro de luz" {
+  material "Translucent PETG" (density: 0.00127 g/mm3)
+  color "#eaf3e6"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLA"), material "Translucent resin" (density: 0.00115 g/mm3)
+  // why: PETG translucido; la luz verde de los LED sale por aqui
+  // Perfil: piel de 2 mm arriba, cuello interior y ala que queda atrapada bajo el cuerpo
+  // why: el reborde de dentro sube 2 mm para que la baba no entre hacia la electronica
+  sketch section on xz { ring_shape = polygon([[12.2, 30], [15.4, 30], [15.4, 33.4], [18.8, 33.4], [18.8, 31], [22.1, 31], [22.1, 32.4], [20, 32.4], [20, 35.4], [13.4, 35.4], [13.4, 37.4], [12.2, 37.4]]) }
+  ring_body = revolve(section, axis: y)
+  // Dieciseis apoyos, uno entre cada par de LED: el golpe va al soporte, no a los LED
+  sketch rib_plan on xy(32.2) { ribs = spin(rect(4.2, 1.6, center: [19.9, 0]), count: 16) }
+  ribs = extrude(rib_plan, 2.85, down: true)
+  // Nervios que unen los dos cuellos bajo la piel
+  sketch web_plan on xy(33.6) { webs = spin(rect(4.4, 1.6, center: [17, 0]), count: 16) }
+  webs = extrude(web_plan, 2.4, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 37.4], z: [0, 0, 1], x: [1, 0, 0])
+}

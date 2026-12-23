@@ -1,0 +1,15 @@
+partdown 2
+part "Tornillo M3 de la tapa" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "ISO 7380 M3 x {length}, nylon patch (self-locking)"
+  param length: length = 10 in 6..20 "Largo"
+  sketch head_plan on xy { head = circle(d: 5.7) }
+  head = extrude(head_plan, 1.65)
+  sketch key_plan on head.top { key = ngon(6, across: 2) }
+  key = cut(key_plan, depth: 1.1)
+  sketch rod_plan on xy { rod = circle(d: 2.95) }
+  rod = extrude(rod_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

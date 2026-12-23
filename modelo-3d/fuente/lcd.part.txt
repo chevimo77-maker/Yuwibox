@@ -1,0 +1,65 @@
+partdown 2
+part "Pantalla LCD de 2,4 pulgadas" {
+  mass 28 g
+  color "#2c6e63"
+  bought
+  designation "Waveshare 2.4inch LCD Module, ILI9341, 70.5 x 43.3 mm"
+  // rough: grosor, agujeros y conector son tipicos; el fabricante no los publica en texto
+  sketch pcb_plan on xy(26.9) { pcb = rect(70.5, 43.3, center: [0, 19.9], corner: 1) }
+  pcb = extrude(pcb_plan, 1.6)
+  // Los dos agujeros del lado del dial llevan tornillo; los de atras quedan libres
+  screws = hole(pcb.bottom, at: [[-32.7, -1.5], [32.7, -1.5]], d: 2.8)
+  back_holes = hole(pcb.bottom, at: [[-32.7, -38.3], [32.7, -38.3]], d: 2.8)
+  sketch glass_plan on pcb.top { glass = rect(60.3, 42.4, center: [0, 19.9]) }
+  glass = extrude(glass_plan, 2.4)
+  color glass.end "#33373d"
+  color glass.sides "#c9ced3"
+  sketch plug_plan on pcb.bottom { plug = rect(7, 20, center: [-22, -19.9]) }
+  plug = extrude(plug_plan, 6.5)
+  color plug.end "#f1efe8"
+  // Imagen de ejemplo en la pantalla: abuelo saludando, como en la imagen del encargo
+  sketch bg_plan on xy(30.88) { art = rect(48.96, 36.72, center: [0, 19.9]) }
+  bg = extrude(bg_plan, 0.04)
+  color bg.end "#f9ecd0"
+  sketch sparks_plan on xy(30.88) { art = slot(from: [13.49, 27.87], to: [16.99, 30.37], width: 1.40) + slot(from: [13.99, 23.87], to: [17.84, 23.97], width: 1.40) }
+  sparks = extrude(sparks_plan, 0.07)
+  color sparks.end "#f7c13d"
+  sketch sleeve_plan on xy(30.88) { art = (spline([[-2.50, 12.28], [0.50, 10.18], [3.00, 8.28], [5.50, 9.18], [8.24, 11.03], [11.09, 7.54], [7.99, 3.29], [5.00, 1.04], [0.50, 0.29], [-2.50, 3.29]])) & rect(48.96, 36.72, center: [0, 19.9]) }
+  sleeve = extrude(sleeve_plan, 0.07)
+  color sleeve.end "#9db67a"
+  sketch sweater_plan on xy(30.88) { art = (spline([[-25.98, 6.29], [-22.48, 9.78], [-17.99, 12.88], [-12.74, 14.18], [-7.49, 12.28], [-2.25, 11.78], [-0.50, 9.28], [-1.00, 5.29], [-1.75, 0.29], [-14.49, -1.71], [-25.98, -0.21]])) & rect(48.96, 36.72, center: [0, 19.9]) }
+  sweater = extrude(sweater_plan, 0.09)
+  color sweater.end "#6f9a6c"
+  sketch folds_plan on xy(30.88) { art = stroke([[-17.99, 6.29], [-20.48, 1.54]], width: 0.45) + stroke([[-1.30, 6.69], [-1.35, 2.39]], width: 0.45) }
+  folds = extrude(folds_plan, 0.11)
+  color folds.end "#52794f"
+  sketch collar_plan on xy(30.88) { art = polygon([[-12.79, 13.88], [-9.49, 12.28], [-7.39, 9.98], [-4.50, 11.78], [-2.40, 11.68], [-3.10, 9.28], [-4.90, 7.44], [-6.10, 8.28], [-8.09, 6.94], [-9.49, 8.48], [-11.39, 7.88], [-12.59, 10.28]], corner: 0.3) }
+  collar = extrude(collar_plan, 0.11)
+  color collar.end "#d3d6d8"
+  sketch hair_plan on xy(30.88) { art = spline([[-9.49, 33.26], [-12.99, 32.86], [-15.74, 31.02], [-16.39, 28.52], [-16.74, 26.27], [-14.99, 23.77], [-13.59, 23.67], [-9.49, 24.27]]) + spline([[5.50, 32.02], [8.24, 31.77], [9.69, 29.27], [9.49, 26.27], [8.24, 23.77], [6.59, 22.67], [5.00, 25.77]]) }
+  hair = extrude(hair_plan, 0.12)
+  color hair.end "#cfd3d8"
+  sketch skin_plan on xy(30.88) { art = spline([[-10.49, 33.01], [-7.24, 35.26], [-2.50, 36.06], [2.50, 35.01], [5.75, 32.26], [6.89, 28.27], [6.59, 23.27], [5.25, 18.28], [2.50, 14.28], [-2.00, 11.78], [-5.50, 11.28], [-9.99, 12.78], [-13.74, 16.78], [-14.99, 20.77], [-13.24, 26.27]]) + ellipse(5.00, 6.59, center: [-16.09, 22.37]) + move(turn(ellipse(3.30, 6.00), -20 deg), by: [7.49, 20.87]) + polygon([[-9.99, 13.28], [-3.50, 13.28], [-7.39, 9.88]], corner: 0.2) + move(turn(ellipse(5.75, 6.99), -20 deg), by: [10.74, 11.28]) + slot(from: [9.69, 15.03], to: [9.69, 11.28], width: 2.20) + slot(from: [14.74, 17.03], to: [11.49, 12.28], width: 1.80) + slot(from: [16.74, 15.93], to: [12.49, 11.28], width: 1.70) + slot(from: [17.59, 13.88], to: [12.99, 10.53], width: 1.80) + slot(from: [17.49, 11.38], to: [12.99, 10.28], width: 1.70) }
+  skin = extrude(skin_plan, 0.14)
+  color skin.end "#f4bf96"
+  sketch blush_plan on xy(30.88) { art = ellipse(4.00, 3.30, center: [-10.49, 20.52]) + ellipse(3.50, 3.00, center: [2.75, 19.18]) }
+  blush = extrude(blush_plan, 0.15)
+  color blush.end "#f5ae8b"
+  sketch mouth_plan on xy(30.88) { art = spline([[-7.49, 17.88], [-4.50, 17.53], [-1.30, 17.38], [-2.50, 15.78], [-4.60, 15.08], [-6.59, 16.03]]) }
+  mouth = extrude(mouth_plan, 0.155)
+  color mouth.end "#8d4a2c"
+  sketch whiskers_plan on xy(30.88) { art = spline([[-9.34, 19.03], [-7.49, 20.67], [-5.25, 21.02], [-2.50, 20.17], [0.00, 20.37], [1.50, 18.28], [0.00, 17.08], [-3.50, 17.18], [-6.99, 17.68]]) + move(turn(ellipse(3.60, 1.50), 8 deg), by: [-6.59, 30.12]) + move(turn(ellipse(3.40, 1.50), -10 deg), by: [3.20, 29.22]) }
+  whiskers = extrude(whiskers_plan, 0.17)
+  color whiskers.end "#d9dcdf"
+  sketch nose_plan on xy(30.88) { art = ellipse(4.60, 5.30, center: [-2.50, 22.27]) }
+  nose = extrude(nose_plan, 0.175)
+  color nose.end "#efb084"
+  sketch glasses_plan on xy(30.88) { art = (ellipse(7.29, 7.29, center: [-7.24, 24.92]) - ellipse(6.19, 6.19, center: [-7.24, 24.92])) + (ellipse(6.99, 7.29, center: [2.40, 24.17]) - ellipse(5.90, 6.19, center: [2.40, 24.17])) + stroke([-3.75, 24.87], spline([[-2.40, 25.27], [-1.00, 24.67]]), width: 0.60) + stroke([[-13.09, 25.22], [-10.69, 25.42]], width: 0.65) + stroke([[5.80, 24.37], [6.89, 24.27]], width: 0.80) }
+  glasses = extrude(glasses_plan, 0.19)
+  color glasses.end "#7d6557"
+  sketch eyes_plan on xy(30.88) { art = move(turn(ellipse(2.10, 2.60), -12 deg), by: [-6.94, 24.52]) + move(turn(ellipse(2.10, 2.60), -12 deg), by: [1.90, 23.82]) }
+  eyes = extrude(eyes_plan, 0.19)
+  color eyes.end "#50392c"
+  frame screw_seats = axis(screws, at: pcb.bottom)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 2
+part "Marco de la pantalla" {
+  material "PETG"
+  color "#24262a"
+  made by print(walls: 4, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+  param glass_t: length = 2.4 in 1.8..3 "Grosor del panel LCD"
+  let top_z = 31.8
+  // why: en negro, para que se vea un filo oscuro alrededor de la imagen
+  // Placa que aprieta la ventana y la separa del panel
+  sketch plate_plan on xy(top_z) { plate = rect(68.4, 42.6, center: [0, 19.9], corner: 3) }
+  plate = extrude(plate_plan, 3.2, down: true)
+  soft_top = chamfer(edges(plate.start, plate.sides), 0.8)
+  // Hueco del panel LCD
+  sketch glass_plan on xy(28.6 + glass_t) { glass = rect(60.9, 50, center: [0, 19.9]) }
+  glass_seat = cut(glass_plan, depth: 6)
+  sketch view_plan on xy { view = rect(49.4, 37.2, center: [0, 19.9], corner: 3.4) }
+  view = cut(view_plan)
+  // Paso para los cuatro postes del cuerpo
+  sketch post_plan on xy { posts = repeat(rect(6, 7.4), at: grid(center: [0, 19.9], count: [2, 2], step: [66.4, 39])) }
+  post_holes = cut(post_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

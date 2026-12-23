@@ -1,0 +1,144 @@
+partdown 2
+part "Cuerpo" {
+  material "PETG"
+  color "#8fbce0"
+  made by print(walls: 4, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width: length = 80 in 78..100 "Ancho"
+  param depth: length = 100 in 98..130 "Fondo"
+  param height: length = 36 in 35..50 "Alto"
+  param corner: length = 16 in 10..17 "Radio de las esquinas"
+  param soft: length = 5.5 in 3..5.5 "Redondeo de arriba"
+  param wall: length = 2.2 in 2..4 "Grosor de pared"
+  param deck: length = 3.6 in 3.2..5 "Grosor de arriba"
+  param screen_y: length = 19.9 in 18..21 "Centro de la pantalla"
+  param dial_x: length = 0 in -2..2 "Centro del dial, a lo ancho"
+  param dial_y: length = -24.5 in -25..-24 "Centro del dial, a lo largo"
+  // rough: mide el grosor de tu cable USB antes de imprimir
+  param cable_w: length = 4.8 in 3..7 "Hueco para el cable"
+  let under = height - deck
+  let cable_x = 19.5
+
+  // Bloque suave con esquinas grandes, como en la imagen
+  sketch plan on xy { outline = rect(width, depth, corner: corner) }
+  block = extrude(plan, height)
+  top_round = fillet(edges(block.top, block.sides), soft)
+  bottom_round = fillet(edges(block.bottom, block.sides), 2.1)
+
+  // Interior hueco, abierto por abajo
+  sketch inside_plan on xy(under) { inside_shape = rect(width - 2 * wall, depth - 2 * wall, corner: corner - wall) }
+  hollow = cut(inside_plan, depth: under + 1)
+  hollow_round = fillet(edges(hollow.start, hollow.walls), 1)
+
+  // Postes para los tornillos de la tapa, unidos a las esquinas
+  let post_x = width / 2 - 10
+  let post_y = depth / 2 - 10
+  sketch post_plan on xy(6) {
+    p = slot(from: [post_x, post_y], to: [post_x + 4, post_y + 4], width: 12)
+    clip = rect(width - 2, depth - 2, corner: corner - 1)
+    posts = (p + mirror(p, across: y) + mirror(p, across: x) + turn(p, 180 deg)) & clip
+  }
+  lid_posts = extrude(post_plan, 9.2)
+
+  // Postes cortos para el modulo de pantalla
+  // rough: posicion de los agujeros del modulo, sin confirmar por el fabricante
+  param lcd_hole_x: length = 32.7 in 30..33 "Agujeros de la pantalla, a lo ancho"
+  param lcd_hole_y: length = 18.4 in 17..20 "Agujeros de la pantalla, a lo largo"
+  sketch lcd_post_plan on xy(height - 7.5) { posts = repeat(circle(d: 4.6), at: grid(center: [0, screen_y], count: [2, 2], step: [2 * lcd_hole_x, 2 * lcd_hole_y])) }
+  lcd_posts = extrude(lcd_post_plan, 5)
+
+  // Dos ganchos en la pared de atras: sujetan el borde de la placa de la pantalla
+  // why: los tornillos de atras quedaban tapados por los postes de la tapa y no se podian apretar
+  sketch hook_plan on yz(-27) { hook = polygon([[48.4, 26.75], [41.7, 26.75], [40, 26.3], [40, 24.8], [48.4, 16.4]]) }
+  hook_left = extrude(hook_plan, 6, both: true)
+  hook_right = mirror(hook_left, across: yz)
+
+  // Postes del dial, alargados hasta las paredes
+  // why: en una caida sobre el dial tiran de ellos; mas anchos y unidos a la pared aguantan mas
+  let post_a = [dial_x - 20.2, dial_y + 18]
+  let post_b = [dial_x + 20.2, dial_y + 18]
+  let post_c = [dial_x - 20.2, dial_y - 18]
+  let post_d = [dial_x + 20.2, dial_y - 18]
+  sketch dial_post_plan on xy(height - 12.6) {
+    a = slot(from: post_a, to: [1.5 - width / 2, dial_y + 18], width: 8.4)
+    b = slot(from: post_b, to: [width / 2 - 1.5, dial_y + 18], width: 8.4)
+    c = slot(from: post_c, to: [dial_x - 24.5, 1.5 - depth / 2], width: 8.4)
+    d = slot(from: post_d, to: [dial_x + 24.5, 1.5 - depth / 2], width: 8.4)
+    clip = rect(width - 2, depth - 2, corner: corner - 1)
+    posts = (a + b + c + d) & clip
+  }
+  dial_posts = extrude(dial_post_plan, 10.2)
+  // Asientos redondos: el soporte apoya justo alrededor de cada tornillo
+  // why: 8,4 mm; con 6,9 mm la capa del asiento se arrancaba en la caida de 85 cm
+  sketch boss_plan on xy(height - 12.9) { bosses = repeat(circle(d: 8.4), at: [post_a, post_b, post_c, post_d]) }
+  dial_bosses = extrude(boss_plan, 1)
+  // Pie ancho bajo el techo: reparte el tiron en cada poste
+  sketch dial_foot_plan on xy(height - deck - 1.6) {
+    a = slot(from: post_a, to: [1.5 - width / 2, dial_y + 18], width: 8.4)
+    b = slot(from: post_b, to: [width / 2 - 1.5, dial_y + 18], width: 8.4)
+    c = slot(from: post_c, to: [dial_x - 24.5, 1.5 - depth / 2], width: 8.4)
+    d = slot(from: post_d, to: [dial_x + 24.5, 1.5 - depth / 2], width: 8.4)
+    clip = rect(width - 2 * wall + 1, depth - 2 * wall + 1, corner: corner - wall + 0.5)
+    feet = (a + b + c + d) & clip
+  }
+  dial_feet = extrude(dial_foot_plan, 1.8, draft: -12 deg)
+
+  // Cunas junto a las paredes: apoyan los dos postes de atras
+  // why: bajan junto a la pared, donde un nervio recto se arrancaba
+  // why: empiezan a 8 mm de la base; con 12 mm se abria la punta en la caida
+  sketch side_rib_plan on xz(-dial_y - 18) {
+    left = polygon([[1.4 - width / 2, 26], [-24.5, 26], [-24.5, 23.4], [1.4 - width / 2, 8]])
+    side_ribs = left + mirror(left, across: y)
+  }
+  side_ribs = extrude(side_rib_plan, 7, both: true)
+  // Nervios bajo el techo: unen los postes de atras con la pared delantera
+  sketch rib_left_plan on yz(dial_x - 25.8) { rib_left = polygon([[1.4 - depth / 2, 33], [dial_y + 18, 33], [dial_y + 18, 26], [-34, 26], [1.4 - depth / 2, 17]]) }
+  rib_left = extrude(rib_left_plan, 3, both: true)
+  sketch rib_right_plan on yz(dial_x + 25.8) { rib_right = polygon([[1.4 - depth / 2, 33], [dial_y + 18, 33], [dial_y + 18, 26], [-34, 26], [1.4 - depth / 2, 17]]) }
+  rib_right = extrude(rib_right_plan, 3, both: true)
+
+  // Esquinas delanteras macizas entre el poste de la tapa y los nervios
+  // why: el pie de los nervios se arrancaba de la pared delantera
+  sketch front_block_plan on xy(15) {
+    q = slot(from: [post_x, -post_y], to: [post_x + 4, -post_y - 4], width: 11.2)
+    clip = rect(width - 2, depth - 2, corner: corner - 1)
+    front_blocks = (q + mirror(q, across: y)) & clip
+  }
+  front_blocks = extrude(front_block_plan, 18.5)
+
+  // Hueco de la ventana: entra desde dentro y no sale por fuera
+  sketch window_plan on xy(under + 1.4) { pane = rect(56.6, 43.4, center: [0, screen_y], corner: 3) }
+  window_seat = cut(window_plan, depth: 2.5)
+  // why: 1 mm mayor que la imagen; asoma el marco negro como filo oscuro, igual que en la imagen
+  sketch view_plan on block.top { view = rect(51, 38.8, center: [0, screen_y], corner: 4.6) }
+  view_hole = cut(view_plan, depth: deck + 1)
+  view_edge = fillet(edges(block.top, view_hole.walls), 1.4)
+
+  // Agujero del aro de luz
+  sketch ring_plan on block.top { ring_hole = circle(d: 40.4, center: [dial_x, dial_y]) }
+  ring_hole = cut(ring_plan, depth: deck + 1)
+  ring_edge = fillet(edges(block.top, ring_hole.walls), 0.5)
+
+  // Rosca de laton en cada poste
+  insert_holes = hole(lid_posts.start, at: grid(center: [0, 0], count: [2, 2], step: [2 * post_x, 2 * post_y]), d: 4.2, depth: 7.4)
+
+  // Agujeros guia: los tornillos M2,5 hacen su propia rosca
+  sketch pilot_plan on xy(height - 1.8) { holes = repeat(circle(d: 2.1), at: [[-lcd_hole_x, screen_y - lcd_hole_y], [lcd_hole_x, screen_y - lcd_hole_y]]) + repeat(circle(d: 2.1), at: [post_a, post_b, post_c, post_d]) }
+  pilots = cut(pilot_plan, depth: 11.6)
+
+  // Salida del cable por detras, cerrada por la lengueta de la tapa
+  sketch cable_plan on xz(-42) { arch = slot(from: [cable_x, -5], to: [cable_x, 9], width: cable_w) }
+  cable_exit = cut(cable_plan, depth: 10)
+
+  // Ranuras para voz y microfono, en la cara de atras que no se ve
+  // why: pocas y estrechas, con espuma detras, para que suene menos fuerte junto al oido
+  sketch grille_plan on xz(-42) { slots = repeat(slot(from: [0, 10], to: [0, 20], width: 1.2), at: row(from: [-20, 0], to: [-8, 0], count: 4)) }
+  grille = cut(grille_plan, depth: 10)
+
+  frame print_bed = place(block.bottom, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dial_axis = place(origin: [dial_x, dial_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame insert_seats = axis(insert_holes, at: lid_posts.start)
+  check min_wall >= 1.2
+}

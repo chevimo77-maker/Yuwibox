@@ -1,0 +1,11 @@
+partdown 2
+part "Espuma del sonido" {
+  material "Open-cell foam" (density: 0.00003 g/mm3)
+  color "#6b7480"
+  bought
+  designation "Self-adhesive open-cell foam 2 mm, cut to 18 x 15 mm"
+  // why: tapa las ranuras por dentro; baja algo el sonido y para migas y baba
+  sketch pad_plan on xz(-45.7) { pad = rect(18, 15, center: [-14, 15]) }
+  pad = extrude(pad_plan, 2, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

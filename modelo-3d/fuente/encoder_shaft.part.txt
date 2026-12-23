@@ -1,0 +1,12 @@
+partdown 2
+part "Eje del encoder" {
+  mass 4 g
+  color "#d3d7db"
+  bought
+  designation ""
+  sketch rod_plan on xy(16) { rod = circle(d: 6) }
+  rod = extrude(rod_plan, 24.6)
+  sketch flat_plan on xy(41) { away = rect(8, 4, center: [0, 3.5]) }
+  flat = cut(flat_plan, depth: 9)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

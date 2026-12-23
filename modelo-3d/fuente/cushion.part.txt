@@ -1,0 +1,11 @@
+partdown 2
+part "Taco de silicona" {
+  material "Silicone 40A" (density: 0.00115 g/mm3)
+  color "#f0a63c"
+  bought
+  designation "Soft silicone sheet 2 mm, 5 mm disc"
+  // why: absorbe un golpe para que no lo reciba el encoder
+  sketch disc_plan on xy(40.6) { disc = circle(d: 5, center: [0, -0.5]) & rect(8, 8, center: [0, -2.7]) }
+  disc = extrude(disc_plan, 2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
